@@ -83,3 +83,5 @@ footer{background:var(--mta-night)!important}
 /* Photos: dark green grade until the new image set replaces them */
 .sector-image img,.photo-panel img,.pain-visual img,.case-story-image img,.scope-photo img,.whole-photo img,.service-photo img{filter:saturate(.55) brightness(.78) contrast(1.05) sepia(.18) hue-rotate(35deg);border-radius:12px}
 .photo-panel img.mta-graded,.sector-image img.mta-graded,.pain-visual img.mta-graded,.case-story-image img.mta-graded,.scope-photo img.mta-graded,.whole-photo img.mta-graded,.service-photo img.mta-graded{filter:none}
+.hero #keyword{color:#fff}
+.final button,.margin-final button,.final .button,.margin-final .button{background:var(--mta-green)!important;color:#101112!important}
