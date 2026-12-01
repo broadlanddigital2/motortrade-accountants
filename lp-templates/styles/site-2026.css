@@ -44,7 +44,7 @@ input,select,textarea{border-color:#cfd6d1;background:#f8f9fa;border-radius:6px}
 input:focus,select:focus,textarea:focus{outline-color:var(--mta-forest)}
 
 /* Section backgrounds: white and pale green, alternating like the location pages */
-.trust-feature,.grey,.pain-section,.whole-team,.self-section,.calc-section+.section{background:var(--mta-pale)!important}
+.trust-feature,.grey,.pain-section,.whole-team,.self-section{background:var(--mta-pale)!important}
 .reviews{background:var(--mta-pale)!important}
 
 /* Cards: white with a hairline edge and a brand green base */
@@ -113,3 +113,22 @@ footer{background:var(--mta-night)!important}
 .service-panel .service-detail{padding:28px}
 .scope-delivery .deliverable{background:#fff}
 @media(max-width:700px){.how-cards article,.steps article,.pain-group,.deliverable{padding:22px!important}}
+
+/* Case study on the margin page: always the dark band */
+.section.margin-case{background:var(--mta-night)!important}
+.margin-case p{color:#DCE6D9}
+.margin-case .small{color:#a9b8a0}
+
+/* National page "Are you paying too much VAT" block: dark band, reversed text */
+.vat{background:var(--mta-forest)!important;border-radius:12px!important;border-bottom:5px solid var(--mta-green)}
+.vat h2,.vat h3{color:#fff}
+.vat em{color:var(--mta-green)}
+.vat p,.vat li{color:#DCE6D9}
+.vat .eyebrow{color:var(--mta-green)}
+.vat ol li{border-color:rgba(255,255,255,.14)!important;background:transparent}
+.vat ol li::marker,.vat ol li:before{color:var(--mta-green)!important}
+.vat .button,.vat .button.dark{background:var(--mta-green)!important;color:#101112!important}
+
+/* Tag pills (e.g. "Independent used car dealers"): room inside the rounded edge */
+.sector-tags{display:flex;flex-wrap:wrap;gap:8px}
+.sector-tags span,.chips span{display:inline-block;padding:6px 14px!important;line-height:1.3;border-radius:999px!important;font-size:14px}
