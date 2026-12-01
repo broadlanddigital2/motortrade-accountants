@@ -106,3 +106,10 @@ footer{background:var(--mta-night)!important}
 .check-row legend+*{clear:both}
 .check-question{grid-row:2}
 @media(max-width:700px){.check-row legend{float:none}}
+/* Padding inside every boxed card, so text never sits on the card edge */
+.how-cards article,.steps article{padding:28px!important}
+.pain-group{padding:26px 28px!important}
+.deliverable{padding:22px 24px!important;margin-bottom:12px}
+.service-panel .service-detail{padding:28px}
+.scope-delivery .deliverable{background:#fff}
+@media(max-width:700px){.how-cards article,.steps article,.pain-group,.deliverable{padding:22px!important}}
