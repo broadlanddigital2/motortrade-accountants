@@ -36,3 +36,17 @@ export function Faqs({items}) {
  const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:items.map(([q,a]) => ({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
  return <div className="faq-items">{items.map(([q,a],i) => <details key={q} open={i===0}><summary>{q}</summary><p>{a}</p></details>)}<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}} /></div>;
 }
+
+// Canonical address, structured data (AccountingService with a photo, logo and map, plus breadcrumbs) and the
+// social preview title for a landing page. Addresses use the live domain the pages are served from in production.
+export function SeoExtras({path, name, description, image, crumb}) {
+ const url = SITE + path;
+ const logo = SITE + '/assets/logo.png';
+ const graph = [
+  {'@type':'AccountingService','@id':url+'#service',name,url,description,image:SITE+image,logo,telephone:'01603 904131',email:'enquire@themotortradeaccountants.co.uk',
+   address:{'@type':'PostalAddress',streetAddress:'Park Farm Business Park, Norwich Road, Hethersett',addressLocality:'Norwich',postalCode:'NR9 3DL',addressCountry:'GB'},
+   hasMap:'https://www.google.com/maps/search/?api=1&query=Park+Farm+Business+Park,+Norwich+Road,+Hethersett,+Norwich+NR9+3DL',
+   areaServed:{'@type':'Country',name:'United Kingdom'},parentOrganization:{'@type':'Organization',name:'Swinton Accountants'}},
+  {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:SITE+'/'},{'@type':'ListItem',position:2,name:crumb,item:url}]}];
+ return <><link rel="canonical" href={url} /><meta property="og:url" content={url} /><meta property="og:description" content={description} /><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}} /></>;
+}
