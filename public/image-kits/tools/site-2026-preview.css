@@ -48,7 +48,7 @@ input:focus,select:focus,textarea:focus{outline-color:var(--mta-forest)}
 .reviews{background:var(--mta-pale)!important}
 
 /* Cards: white with a hairline edge and a brand green base */
-.trust-features article,.sector,.photo-sector,.pain-group,.steps article,.how-cards article,.scope-review,.scope-delivery,.check-row,.whole-service,.service-panel,.calc,.deliverable{background:#fff;border:1px solid var(--mta-line)!important;border-bottom:5px solid var(--mta-green)!important;border-radius:12px!important;box-shadow:none}
+.trust-features article,.sector,.photo-sector,.pain-group,.steps article,.how-cards article,.scope-review,.scope-delivery,.whole-service,.service-panel,.calc,.deliverable{background:#fff;border:1px solid var(--mta-line)!important;border-bottom:5px solid var(--mta-green)!important;border-radius:12px!important;box-shadow:none}
 .trust-features article{padding:28px}
 .steps article b,.how-cards article span,.pain-index{color:var(--mta-green-d);font-family:'Red Hat Display',Arial,sans-serif;font-weight:800}
 .sector-tags span,.chips span{background:var(--mta-pale);color:var(--mta-forest);border-radius:999px;font-weight:500}
@@ -80,8 +80,25 @@ footer{background:var(--mta-night)!important}
 /* Mobile sticky bar */
 .mobile-bar{background:var(--mta-night)}
 
-/* Photos: dark green grade until the new image set replaces them */
-.sector-image img,.photo-panel img,.pain-visual img,.case-story-image img,.scope-photo img,.whole-photo img,.service-photo img{filter:saturate(.55) brightness(.78) contrast(1.05) sepia(.18) hue-rotate(35deg);border-radius:12px}
-.photo-panel img.mta-graded,.sector-image img.mta-graded,.pain-visual img.mta-graded,.case-story-image img.mta-graded,.scope-photo img.mta-graded,.whole-photo img.mta-graded,.service-photo img.mta-graded{filter:none}
+/* Photos: the PPC image pack is already graded dark green; just round the corners */
+.sector-image img,.photo-panel img,.pain-visual img,.case-story-image img,.scope-photo img,.whole-photo img,.service-photo img{border-radius:12px}
 .hero #keyword{color:#fff}
 .final button,.margin-final button,.final .button,.margin-final .button{background:var(--mta-green)!important;color:#101112!important}
+/* Keep the H1 line breaks on small screens (otherwise "Motor Trade" and "Accountants" run together) */
+.hero h1 br,.margin-hero h1 br{display:inline!important}
+
+/* Margin scheme self-check: one white card, questions as rows with hairline dividers */
+.self-form{background:#fff!important;border:1px solid var(--mta-line)!important;border-bottom:5px solid var(--mta-green)!important;border-radius:12px!important;padding:6px 36px 0!important}
+.check-row{background:transparent!important;border:0!important;border-bottom:1px solid var(--mta-line)!important;border-radius:0!important;padding:24px 0!important;box-shadow:none!important}
+.check-row legend{font:800 13px/1.4 'Red Hat Text',Arial,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--mta-green-d)!important;margin-bottom:6px}
+.check-row legend>span{display:inline!important;color:var(--mta-green-d);margin-right:6px}
+.check-question p{font:700 19px/1.35 'Red Hat Display',Arial,sans-serif!important;letter-spacing:-.01em;color:var(--mta-char)!important;margin-bottom:6px}
+.check-question small{font-size:14px;color:#5d6660}
+.choices span{font-family:'Red Hat Text',Arial,sans-serif;font-weight:700;border:1px solid #cfd6d1!important;border-radius:5px!important;color:var(--mta-forest)!important;background:#fff}
+.choices label:hover span{border-color:var(--mta-forest)!important}
+.choices input:checked+span{background:var(--mta-forest)!important;border-color:var(--mta-forest)!important;color:#fff!important}
+.check-result{border-top:0;padding:26px 0!important}
+.check-result>div>span{color:var(--mta-green-d)!important;letter-spacing:.14em}
+.check-result p{font-family:'Red Hat Display',Arial,sans-serif;font-weight:800;color:var(--mta-char)!important;letter-spacing:-.01em}
+.check-title>p{color:#5d6660}
+@media(max-width:700px){.self-form{padding:0 20px!important}}
