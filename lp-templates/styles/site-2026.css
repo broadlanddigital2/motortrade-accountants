@@ -102,3 +102,7 @@ footer{background:var(--mta-night)!important}
 .check-result p{font-family:'Red Hat Display',Arial,sans-serif;font-weight:800;color:var(--mta-char)!important;letter-spacing:-.01em}
 .check-title>p{color:#5d6660}
 @media(max-width:700px){.self-form{padding:0 20px!important}}
+.check-row legend{display:block!important;float:left;width:100%;grid-column:1/-1;grid-row:1;padding:0}
+.check-row legend+*{clear:both}
+.check-question{grid-row:2}
+@media(max-width:700px){.check-row legend{float:none}}
