@@ -99,5 +99,7 @@ function withHeaders(res, url) {
   if (!url.hostname.endsWith(".workers.dev") && !url.pathname.startsWith("/lp/")) return res;
   const out = new Response(res.body, res);
   out.headers.set("X-Robots-Tag", "noindex, nofollow");
+  // Location page image kits are uploaded into WordPress from the staging site's admin, which reads them cross-origin.
+  if (url.pathname.startsWith("/image-kits/")) out.headers.set("Access-Control-Allow-Origin", "https://themotortradeaccountantscouk.wpcomstaging.com");
   return out;
 }
