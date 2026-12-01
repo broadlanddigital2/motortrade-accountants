@@ -135,3 +135,6 @@ footer{background:var(--mta-night)!important}
 /* "What are you tolerating" list: a small gap between each card */
 .pain-groups{display:flex!important;flex-direction:column;gap:14px}
 .pain-group{margin:0!important}
+/* Testimonial: centred quote card */
+.reviews .wrap{text-align:center}
+.reviews blockquote{max-width:760px;margin:0 auto 22px!important;text-align:center}
