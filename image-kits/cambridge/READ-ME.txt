@@ -1,0 +1,21 @@
+CAMBRIDGE LOCATION PAGE — DARK GREEN, TEXT-FREE IMAGE KIT
+
+All four final images follow the latest request: dark near-black/green styling and no embedded text, headlines, captions or labels. The earlier text-overlaid social graphic is not included.
+
+FILES
+motor-trade-accountants-cambridge-hero.webp — 2400 x 1350, under 250 KB
+cambridge-independent-garage-ev-workshop.webp — 1600 x 1067, under 180 KB
+motor-trade-accountants-cambridge-area-map.webp — 1200 x 900, under 80 KB
+motor-trade-accountants-cambridge-og.jpg — 1200 x 630, under 150 KB
+
+Also included: an editable SVG for the text-free map, image-details.csv with alt text and sizes, and map-label-positions.csv.
+
+The map is an unlabelled service-area schematic, not a county boundary, navigation map, actual road network or indication of local offices. It uses approximate relative positions only. Cambridge is the large central marker; all ten requested surrounding towns are represented. Add any town names as separate webpage text or HTML overlays using the supplied position file. No names are burned into the map images.
+
+The photographs are AI-generated illustrative scenes, not actual premises, clients or documentary photography of Cambridge. Technician face is hidden; number plates are unreadable. The workshop exterior was edited to remove the recognisable landmark.
+
+Style reference: dark green sports-car hero at https://themotortradeaccountantscouk.wpcomstaging.com/. The draft-page preview was not publicly accessible.
+
+No WordPress pages were edited or published. Use image-details.csv when uploading. The photographs are already dark: reduce any additional heavy overlay if it obscures detail.
+
+Creation: image-generation tool for photographs and green style edits; programmatic SVG for precise marker placement; final assets encoded to the requested formats and file-size limits.
