@@ -1,0 +1,362 @@
+{
+  "norwich-hero": {
+    "city": "Norwich",
+    "kind": "hero",
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied existing location hero photograph. Remove every visible manufacturer emblem, badge, logo and word from every vehicle including grille centres, bonnet roundels and wheel caps. Replace them with seamless plain generic bodywork or unbranded grille mesh. Ensure all number plates are plain blank dark rectangles. Preserve the entire forecourt scene, all vehicles, exact composition, green colour grade, lighting and aspect ratio. No text, no other scene changes."
+  },
+  "norwich-workshop": {
+    "city": "Norwich",
+    "kind": "workshop",
+    "prompt": "Use case: photorealistic-natural. ONE new unique premium editorial photograph for The Motortrade Accountants Norwich location page. Scene: Technician working on a sports car in a small specialist workshop (nod to Hethel, no Lotus branding). Landscape 3:2 intended 1536x1024. Technician(s) seen only from behind or in silhouette, faces completely hidden. Credible independent small British workshop, realistic safe working setup, natural tools and diagnostic equipment. Colour: dark low-key near-black with strong olive/forest green cast, deep green #153923 shadows, brand #8DC63F green highlights, premium cinematic controlled reflections; enough midtone detail to survive an extra website overlay, do not black out the subject. This must be a fresh distinct scene and camera composition for this city, not a reused scene. Generic local feel only, no identifiable real premises or famous landmarks. No readable number plates, faces, manufacturer badges, logos, signage, text, captions or watermark. No collage."
+  },
+  "norwich-og": {
+    "city": "Norwich",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Norwich hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Norwich\" / \"Dealers, Garages\" / \"and Body Shops\". Norwich in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "london-hero": {
+    "city": "London",
+    "kind": "hero",
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied existing location hero photograph. Remove every visible manufacturer emblem, badge, logo and word from every vehicle including grille centres, bonnet roundels and wheel caps. Replace them with seamless plain generic bodywork or unbranded grille mesh. Ensure all number plates are plain blank dark rectangles. Preserve the entire forecourt scene, all vehicles, exact composition, green colour grade, lighting and aspect ratio. No text, no other scene changes."
+  },
+  "london-workshop": {
+    "city": "London",
+    "kind": "workshop",
+    "prompt": "Use case: photorealistic-natural. ONE new unique premium editorial photograph for The Motortrade Accountants London location page. Scene: Technician in a railway-arch workshop checking an older car with a diagnostic tablet (ULEZ theme). Landscape 3:2 intended 1536x1024. Technician(s) seen only from behind or in silhouette, faces completely hidden. Credible independent small British workshop, realistic safe working setup, natural tools and diagnostic equipment. Colour: dark low-key near-black with strong olive/forest green cast, deep green #153923 shadows, brand #8DC63F green highlights, premium cinematic controlled reflections; enough midtone detail to survive an extra website overlay, do not black out the subject. This must be a fresh distinct scene and camera composition for this city, not a reused scene. Generic local feel only, no identifiable real premises or famous landmarks. No readable number plates, faces, manufacturer badges, logos, signage, text, captions or watermark. No collage."
+  },
+  "london-og": {
+    "city": "London",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied London hero photo. Create 1200 x 630 (40:21) Open Graph image by cropping this SAME photograph; retain architecture, cars, dark green colour. Add bold, premium, left-aligned modern sans-serif text in the calm left half, 65px margins: small spaced capitals top left \"THE MOTORTRADE ACCOUNTANTS\"; beneath, exact headline on five lines: \"Motor Trade\" / \"Accountants for\" / \"London\" / \"Dealers, Garages\" / \"and Body Shops\". City name London in #8DC63F, other headline white. Legible and balanced. No extra text, CTA, logo or watermark. Preserve photograph on right, no vehicle branding."
+  },
+  "brighton-and-hove-hero": {
+    "city": "Brighton and Hove",
+    "kind": "hero",
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied existing location hero photograph. Remove every visible manufacturer emblem, badge, logo and word from every vehicle including grille centres, bonnet roundels and wheel caps. Replace them with seamless plain generic bodywork or unbranded grille mesh. Ensure all number plates are plain blank dark rectangles. Preserve the entire forecourt scene, all vehicles, exact composition, green colour grade, lighting and aspect ratio. No text, no other scene changes."
+  },
+  "brighton-and-hove-workshop": {
+    "city": "Brighton and Hove",
+    "kind": "workshop",
+    "prompt": "Use case: photorealistic-natural. ONE new unique premium editorial photograph for The Motortrade Accountants Brighton and Hove location page. Scene: Technician in a tight single-bay unit, tools on every wall (space theme). Landscape 3:2 intended 1536x1024. Technician(s) seen only from behind or in silhouette, faces completely hidden. Credible independent small British workshop, realistic safe working setup, natural tools and diagnostic equipment. Colour: dark low-key near-black with strong olive/forest green cast, deep green #153923 shadows, brand #8DC63F green highlights, premium cinematic controlled reflections; enough midtone detail to survive an extra website overlay, do not black out the subject. This must be a fresh distinct scene and camera composition for this city, not a reused scene. Generic local feel only, no identifiable real premises or famous landmarks. No readable number plates, faces, manufacturer badges, logos, signage, text, captions or watermark. No collage."
+  },
+  "brighton-and-hove-og": {
+    "city": "Brighton and Hove",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Brighton and Hove hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Brighton and Hove\" / \"Dealers, Garages\" / \"and Body Shops\". Brighton and Hove in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "milton-keynes-hero": {
+    "city": "Milton Keynes",
+    "kind": "hero",
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied existing location hero photograph. Remove every visible manufacturer emblem, badge, logo and word from every vehicle including grille centres, bonnet roundels and wheel caps. Replace them with seamless plain generic bodywork or unbranded grille mesh. Ensure all number plates are plain blank dark rectangles. Preserve the entire forecourt scene, all vehicles, exact composition, green colour grade, lighting and aspect ratio. No text, no other scene changes."
+  },
+  "milton-keynes-workshop": {
+    "city": "Milton Keynes",
+    "kind": "workshop",
+    "prompt": "Use case: photorealistic-natural. ONE new unique premium editorial photograph for The Motortrade Accountants Milton Keynes location page. Scene: Technician checking a battery-electric car on charge in a clean, modern workshop. Landscape 3:2 intended 1536x1024. Technician(s) seen only from behind or in silhouette, faces completely hidden. Credible independent small British workshop, realistic safe working setup, natural tools and diagnostic equipment. Colour: dark low-key near-black with strong olive/forest green cast, deep green #153923 shadows, brand #8DC63F green highlights, premium cinematic controlled reflections; enough midtone detail to survive an extra website overlay, do not black out the subject. This must be a fresh distinct scene and camera composition for this city, not a reused scene. Generic local feel only, no identifiable real premises or famous landmarks. No readable number plates, faces, manufacturer badges, logos, signage, text, captions or watermark. No collage."
+  },
+  "milton-keynes-og": {
+    "city": "Milton Keynes",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Milton Keynes hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Milton Keynes\" / \"Dealers, Garages\" / \"and Body Shops\". Milton Keynes in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "oxford-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Oxford. Scene: Independent garage on a leafy suburban road with honey-coloured stone walls at dusk (no spires). Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Oxford",
+    "kind": "hero"
+  },
+  "oxford-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Oxford. Scene: Technician working on a small hatchback in a compact workshop (nod to Mini, no badges). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Oxford",
+    "kind": "workshop"
+  },
+  "oxford-og": {
+    "city": "Oxford",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Oxford hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Oxford Dealers, Garages and Body Shops\". Colour \"Oxford\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Oxford\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "portsmouth-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Portsmouth. Scene: Forecourt near the waterfront with harbour cranes faint in the distance, sea mist. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Portsmouth",
+    "kind": "hero"
+  },
+  "portsmouth-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Portsmouth. Scene: Technician servicing a taxi-style saloon or people carrier (Clean Air Zone theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Portsmouth",
+    "kind": "workshop"
+  },
+  "portsmouth-og": {
+    "city": "Portsmouth",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Portsmouth hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Portsmouth Dealers, Garages and Body Shops\". Colour \"Portsmouth\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Portsmouth\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "reading-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Reading. Scene: Smart forecourt of newer executive cars beside a business park at dusk. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Reading",
+    "kind": "hero"
+  },
+  "reading-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Reading. Scene: Technician calibrating driver-assistance sensors on a newer car. Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Reading",
+    "kind": "workshop"
+  },
+  "reading-og": {
+    "city": "Reading",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Reading hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Reading Dealers, Garages and Body Shops\". Colour \"Reading\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Reading\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "southampton-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Southampton. Scene: Forecourt of used cars and vans with dock cranes and stacked containers on the horizon. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Southampton",
+    "kind": "hero"
+  },
+  "southampton-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Southampton. Scene: Technician working on a large panel van on a lift (Transit heritage, no badges). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Southampton",
+    "kind": "workshop"
+  },
+  "southampton-og": {
+    "city": "Southampton",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Southampton hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Southampton Dealers, Garages and Body Shops\". Colour \"Southampton\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Southampton\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "birmingham-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Birmingham. Scene: Busy independent forecourt beside a red-brick canal-side industrial building, city glow beyond. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Birmingham",
+    "kind": "hero"
+  },
+  "birmingham-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Birmingham. Scene: Technician with a diagnostic tablet beside an older diesel (Class D zone theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Birmingham",
+    "kind": "workshop"
+  },
+  "birmingham-og": {
+    "city": "Birmingham",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Birmingham hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Birmingham Dealers, Garages and Body Shops\". Colour \"Birmingham\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Birmingham\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "coventry-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Coventry. Scene: Forecourt beside a 1930s brick factory-style building at dusk (car-making heritage). Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Coventry",
+    "kind": "hero"
+  },
+  "coventry-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Coventry. Scene: Technician working on an electric taxi-style vehicle (nod to LEVC, no branding). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Coventry",
+    "kind": "workshop"
+  },
+  "coventry-og": {
+    "city": "Coventry",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Coventry hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Coventry Dealers, Garages and Body Shops\". Colour \"Coventry\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Coventry\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "derby-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Derby. Scene: Forecourt on a trading estate with rail sidings faint in the background. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Derby",
+    "kind": "hero"
+  },
+  "derby-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Derby. Scene: Apprentice and technician (both from behind) working together on a hatchback. Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Derby",
+    "kind": "workshop"
+  },
+  "derby-og": {
+    "city": "Derby",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Derby hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Derby Dealers, Garages and Body Shops\". Colour \"Derby\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Derby\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "leicester-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Leicester. Scene: Family-run forecourt on a busy main road with terraced shops at dusk. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Leicester",
+    "kind": "hero"
+  },
+  "leicester-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Leicester. Scene: Two technicians in a family workshop, one older and one younger, both from behind (succession theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Leicester",
+    "kind": "workshop"
+  },
+  "leicester-og": {
+    "city": "Leicester",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Leicester hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Leicester Dealers, Garages and Body Shops\". Colour \"Leicester\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Leicester\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "nottingham-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Nottingham. Scene: Dealership with a small staff car park and a row of stock at dusk (parking levy theme). Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Nottingham",
+    "kind": "hero"
+  },
+  "nottingham-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Nottingham. Scene: Technician working under a car on a lift in a mid-sized workshop. Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Nottingham",
+    "kind": "workshop"
+  },
+  "nottingham-og": {
+    "city": "Nottingham",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Nottingham hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Nottingham Dealers, Garages and Body Shops\". Colour \"Nottingham\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Nottingham\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "stoke-on-trent-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Stoke-on-Trent. Scene: Value used car forecourt beside an old red-brick works building, bottle-kiln shapes very faint in the distance. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Stoke-on-Trent",
+    "kind": "hero"
+  },
+  "stoke-on-trent-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Stoke-on-Trent. Scene: Technician replacing brakes on an older family car. Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Stoke-on-Trent",
+    "kind": "workshop"
+  },
+  "stoke-on-trent-og": {
+    "city": "Stoke-on-Trent",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Stoke-on-Trent hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Stoke-on-Trent Dealers, Garages and Body Shops\". Colour \"Stoke-on-Trent\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Stoke-on-Trent\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "wolverhampton-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Wolverhampton. Scene: Black Country forecourt beside an old brick industrial unit with a canal. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Wolverhampton",
+    "kind": "hero"
+  },
+  "wolverhampton-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Wolverhampton. Scene: Technician working on an engine bay with the engine exposed (i54 engine theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Wolverhampton",
+    "kind": "workshop"
+  },
+  "wolverhampton-og": {
+    "city": "Wolverhampton",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Wolverhampton hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Wolverhampton Dealers, Garages and Body Shops\". Colour \"Wolverhampton\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Wolverhampton\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "bradford-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Bradford. Scene: Forecourt of vans and private hire saloons with stone terraces and hills behind. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Bradford",
+    "kind": "hero"
+  },
+  "bradford-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Bradford. Scene: Technician checking emissions on a private hire saloon (Class C+ zone theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Bradford",
+    "kind": "workshop"
+  },
+  "bradford-og": {
+    "city": "Bradford",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Bradford hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Bradford Dealers, Garages and Body Shops\". Colour \"Bradford\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Bradford\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "leeds-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Leeds. Scene: Larger independent forecourt beside a ring road at dusk, city lights beyond. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Leeds",
+    "kind": "hero"
+  },
+  "leeds-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Leeds. Scene: Technician in a two-site style workshop with several bays in use (growth theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Leeds",
+    "kind": "workshop"
+  },
+  "leeds-og": {
+    "city": "Leeds",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Leeds hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Leeds Dealers, Garages and Body Shops\". Colour \"Leeds\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Leeds\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "liverpool-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Liverpool. Scene: Forecourt near the river with warehouse buildings and a misty waterfront (no Liver Building). Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Liverpool",
+    "kind": "hero"
+  },
+  "liverpool-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Liverpool. Scene: Technician on a repair job with parts boxes stacked by the bench (repair-led cash flow theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Liverpool",
+    "kind": "workshop"
+  },
+  "liverpool-og": {
+    "city": "Liverpool",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Liverpool hero photograph. Finished Open Graph image, landscape 1200 x 630 (40:21). Crop THIS SAME photo, preserve scene, vehicles, architecture and dark green colour. Cars on right. Add beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals top left, verbatim: \"THE MOTORTRADE ACCOUNTANTS\". Below large headline, verbatim: \"Motor Trade Accountants for Liverpool Dealers, Garages and Body Shops\". Colour \"Liverpool\" brand lime green #8DC63F, remaining headline white. Suggested lines \"Motor Trade\" / \"Accountants for\" / \"Liverpool\" / \"Dealers, Garages\" / \"and Body Shops\". Fit longest city line, don't clip. Readable at thumbnail size. No other text, CTA, logos or watermark. Any vehicle emblems or readable plates must be removed. Preserve photographic background, do not generate another scene."
+  },
+  "manchester-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Manchester. Scene: Workshop and small forecourt in railway arches with red-brick mills behind. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Manchester",
+    "kind": "hero"
+  },
+  "manchester-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Manchester. Scene: Technician photographing a car for an online listing in a clean prep bay (selling online theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Manchester",
+    "kind": "workshop"
+  },
+  "manchester-og": {
+    "city": "Manchester",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Manchester hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Manchester\" / \"Dealers, Garages\" / \"and Body Shops\". Manchester in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "newcastle-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Newcastle. Scene: Forecourt of vans and cars with a steel bridge silhouette over a river, generic and not identifiable. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Newcastle",
+    "kind": "hero"
+  },
+  "newcastle-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Newcastle. Scene: Technician working on a panel van (Class C zone theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Newcastle",
+    "kind": "workshop"
+  },
+  "newcastle-og": {
+    "city": "Newcastle",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Newcastle hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Newcastle\" / \"Dealers, Garages\" / \"and Body Shops\". Newcastle in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "sheffield-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Sheffield. Scene: Forecourt on a steep hillside street with stone terraces and green hills behind. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Sheffield",
+    "kind": "hero"
+  },
+  "sheffield-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Sheffield. Scene: Technician fitting a clutch or brakes (hilly city theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Sheffield",
+    "kind": "workshop"
+  },
+  "sheffield-og": {
+    "city": "Sheffield",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Sheffield hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Sheffield\" / \"Dealers, Garages\" / \"and Body Shops\". Sheffield in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "sunderland-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Sunderland. Scene: Forecourt near the coast with a big open sky and industrial units in the distance. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Sunderland",
+    "kind": "hero"
+  },
+  "sunderland-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Sunderland. Scene: Technician checking an electric hatchback's battery with a high-voltage tester (Nissan and EV theme, no branding). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Sunderland",
+    "kind": "workshop"
+  },
+  "sunderland-og": {
+    "city": "Sunderland",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Sunderland hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Sunderland\" / \"Dealers, Garages\" / \"and Body Shops\". Sunderland in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "bristol-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Bristol. Scene: Forecourt with hybrids and EVs at the front, Georgian-style terraces on a hill behind. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Bristol",
+    "kind": "hero"
+  },
+  "bristol-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Bristol. Scene: Technician working on a plug-in hybrid with a charge cable connected (Class D zone theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Bristol",
+    "kind": "workshop"
+  },
+  "bristol-og": {
+    "city": "Bristol",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Bristol hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Bristol\" / \"Dealers, Garages\" / \"and Body Shops\". Bristol in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  },
+  "plymouth-hero": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Plymouth. Scene: Forecourt with an estuary and green hills beyond, soft coastal light. Wide 16:9 landscape. All cars and garage principally within the right 60%; left 40% calm dark negative space for web copy. Ordinary used hatchbacks, estates, SUVs and vans unless scene specifies executive cars. No people. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Plymouth",
+    "kind": "hero"
+  },
+  "plymouth-workshop": {
+    "prompt": "Use case: photorealistic-natural. One unique editorial photograph for The Motortrade Accountants, Plymouth. Scene: Technician preparing a used car just delivered on a transporter (stock-buying distance theme). Landscape 3:2. Technician seen only from behind, face fully concealed, credible safe working setup in a British independent workshop. Premium cinematic near-black with strong olive and forest green colour cast, deep #153923 shadows, #8DC63F highlights, controlled reflections, visible midtone detail. Distinct original composition and local atmosphere; no famous landmarks or real premises. CRITICAL: completely GENERIC UNBRANDED vehicles, smooth blank grilles and blank wheel hubs, no manufacturer emblems anywhere, no badges, no logos. Plates blank dark rectangles, never letters or numbers. No faces, readable words, shop signs, text, captions, watermarks or collage. No luxury or supercars.",
+    "city": "Plymouth",
+    "kind": "workshop"
+  },
+  "plymouth-og": {
+    "city": "Plymouth",
+    "kind": "og",
+    "prompt": "Use case: ads-marketing / compositing. Edit target: supplied Plymouth hero photo. Finished Open Graph image 1200 x 630 (40:21), crop of this SAME photograph. Preserve scene, cars, architecture, dark forest green colour; cars on right. Beautiful left-aligned bold modern sans-serif typography, 65px safe margins. Small spaced capitals at top left, exact \"THE MOTORTRADE ACCOUNTANTS\". Large headline below: \"Motor Trade\" / \"Accountants for\" / \"Plymouth\" / \"Dealers, Garages\" / \"and Body Shops\". Plymouth in brand green #8DC63F, all remaining headline white. Fit the city line without clipping. Readable at thumbnail size. No other words, logos, CTA or watermark. Remove any vehicle branding or readable plates. Do not substitute the supplied photographic background."
+  }
+}
