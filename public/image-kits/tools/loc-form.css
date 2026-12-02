@@ -45,3 +45,4 @@
 @media(min-width:782px){.mta-lead.mta-lead{padding:0 8px}.mta-lead-done.mta-lead-done{width:calc(100% - 16px)}}
 
 .mta-lp .mta-lead-card .mta-lead.mta-lead{padding:0;margin-top:16px}.mta-lp .mta-lead-card .mta-lead-done.mta-lead-done{width:100%}
+.mta-lead.mta-lead .lf-chips.lf-s{grid-template-columns:repeat(3,1fr)!important}

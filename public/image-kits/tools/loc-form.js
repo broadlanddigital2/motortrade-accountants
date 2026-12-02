@@ -41,7 +41,7 @@
   var f=document.createElement('form');f.className='mta-lead';f.noValidate=true;f.setAttribute('aria-label',cfg.formLabel);
   var choices=cfg.kind==='margin'
     ?group('cars','Cars sold per month',chips('cars',cfg.cars.length?cfg.cars:['1–10','11–25','26–50','50+'],(cfg.cars.length===3||cfg.cars.length>4)?'lf-3':''),'Choose how many cars you sell a month')
-     +group('vat','VAT registered?',chips('vat',cfg.vat.length?cfg.vat:['Yes','No','Not sure'],'lf-3'),'Tell us if you’re VAT registered')
+     +group('vat','VAT registered?',chips('vat',cfg.vat.length?cfg.vat:['Yes','No','Not sure'],'lf-3 lf-s'),'Tell us if you’re VAT registered')
     :group('type','Business type',chips('type',types,'lf-3'),'Choose your business type')
      +group('turnover','Turnover',chips('turnover',turn,'lf-3 lf-t3'),'Choose your turnover');
   f.innerHTML='<div class="lf-summary" role="alert" tabindex="-1"></div>'
