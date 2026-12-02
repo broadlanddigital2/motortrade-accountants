@@ -32,7 +32,8 @@ function mtaMotion(targets){
         var full={height:h+'px',marginTop:mt,marginBottom:mb,paddingTop:pt,paddingBottom:pb,opacity:1};
         c.style.overflow='hidden';
         var a=c.animate(opening?[shut,full]:[full,shut],{duration:opening?420:320,easing:'cubic-bezier(.2,.7,.2,1)'});
-        a.onfinish=a.oncancel=function(){c.style.overflow='';if(--left===0){d._busy=false;if(!opening)d.open=false}};
+        var done=false,end=function(){if(done)return;done=true;c.style.overflow='';if(--left===0){d._busy=false;if(!opening)d.open=false}};
+        a.onfinish=a.oncancel=end;setTimeout(end,(opening?420:320)+120);
       });
     });
   });
