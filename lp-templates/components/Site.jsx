@@ -11,7 +11,7 @@ export function PageShell({margin = false, children}) {
   return <div className={`${margin ? 'margin-page' : 'location-page'}${compact ? ' compact' : ''}`}>{children}</div>;
 }
 export function SiteHeader({margin = false}) {
- return <header><div className="wrap head"><img src="/assets/logo.png" alt="The Motortrade Accountants" width="245" height="56" /><div><a className="phone" href="tel:01603904131">01603 904131</a><a className="button" href={margin ? '#check' : '#discovery'}>{margin ? 'Book my free check' : 'Book a discovery call'} <span aria-hidden="true">→</span></a></div></div></header>;
+ return <header><div className="wrap head"><img src="/assets/logo.png" alt="The Motortrade Accountants" width="245" height="56" /><div><a className="phone" href="tel:01603904131">01603 904131</a><a className="button" href={margin ? '#check' : '#discovery'}>Book a discovery call <span aria-hidden="true">→</span></a></div></div></header>;
 }
 const SITE='https://themotortradeaccountants.co.uk';
 const AREAS=[['East of England',[['norwich','Norwich'],['cambridge','Cambridge']]],
