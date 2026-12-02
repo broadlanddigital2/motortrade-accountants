@@ -29,7 +29,7 @@ async function upload(path, alt) {
 
 // ---- styles: scope the page's CSS to .mta-lp so it never touches the theme ----
 function scopeSel(sel, pageClass) {
-  return sel.split(',').map(s => {
+  return splitTop(sel).map(s => {
     s = s.trim();
     if (!s) return s;
     if (/^(html|body|:root)$/.test(s)) return '.mta-lp';
@@ -41,18 +41,36 @@ function scopeSel(sel, pageClass) {
     return '.mta-lp ' + s;
   }).filter(Boolean).join(',');
 }
-function scopeRules(rules, pageClass, mapUrl) {
-  let out = '';
-  for (const r of rules) {
-    if (r instanceof CSSStyleRule) {
-      const sel = scopeSel(r.selectorText, pageClass);
-      if (sel) out += sel + '{' + mapUrl(r.style.cssText) + '}';
-    } else if (r instanceof CSSMediaRule) {
-      const inner = scopeRules(r.cssRules, pageClass, mapUrl);
-      if (inner) out += '@media ' + r.conditionText + '{' + inner + '}';
-    } else if (r instanceof CSSSupportsRule) {
-      out += '@supports ' + r.conditionText + '{' + scopeRules(r.cssRules, pageClass, mapUrl) + '}';
-    } else if (!(r instanceof CSSImportRule)) out += mapUrl(r.cssText);
+// Split a selector list on top-level commas only (not inside :is(), :not() etc.).
+function splitTop(sel) {
+  const out = []; let depth = 0, cur = '';
+  for (const ch of sel) { if (ch === '(' || ch === '[') depth++; else if (ch === ')' || ch === ']') depth--; if (ch === ',' && !depth) { out.push(cur); cur = ''; } else cur += ch; }
+  out.push(cur); return out;
+}
+// Find the index of the brace that closes the block opened at i (s[i] === '{'), skipping strings and comments.
+function closeOf(css, i) {
+  let depth = 0;
+  for (let j = i; j < css.length; j++) {
+    const c = css[j];
+    if (c === '"' || c === "'") { j = css.indexOf(c, j + 1); if (j < 0) return css.length; continue; }
+    if (c === '/' && css[j + 1] === '*') { j = css.indexOf('*/', j + 2) + 1; continue; }
+    if (c === '{') depth++; else if (c === '}' && !--depth) return j;
+  }
+  return css.length;
+}
+// Scope stylesheet text, keeping every declaration exactly as written (the CSSOM drops border values that use var()).
+function scopeCss(css, pageClass, mapUrl) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  let out = '', i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i), semi = css.indexOf(';', i);
+    if (open < 0) break;
+    if (/^\s*@(import|charset|namespace)/.test(css.slice(i)) && semi > -1 && semi < open) { i = semi + 1; continue; }
+    const prelude = css.slice(i, open).trim(), close = closeOf(css, open), body = css.slice(open + 1, close);
+    if (/^@(media|supports|container|layer)/.test(prelude)) { const inner = scopeCss(body, pageClass, mapUrl); if (inner) out += prelude + '{' + inner + '}'; }
+    else if (prelude.startsWith('@')) out += prelude + '{' + mapUrl(body) + '}';
+    else { const sel = scopeSel(prelude, pageClass); if (sel) out += sel + '{' + mapUrl(body) + '}'; }
+    i = close + 1;
   }
   return out;
 }
@@ -195,15 +213,14 @@ async function build(slug) {
   }
   const mapUrl = s => s.replace(/\/assets\/[^)'"\s]+/g, p => map[p] || W + p).replace(/url\((["']?)\/_next\//g, 'url($1' + W + '/_next/');
 
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(css.replace(/@import[^;]*;/g, ''));
-  const scoped = scopeRules(sheet.cssRules, pageClass, mapUrl)
+  const scoped = scopeCss(css, pageClass, mapUrl)
     + '.mta-lp{margin-top:0!important;margin-bottom:0!important;position:relative}'
     + '.mta-lp .mobile-bar.hidden{display:none!important}.mta-lp .form-message{margin-top:12px;font-weight:600}';
 
   // Page content: each section in its own block, links made relative to the site.
   const sections = [...root.querySelectorAll(':scope > main > *, :scope > .mobile-bar')];
   const fix = el => {
+    el.querySelectorAll('dialog').forEach(x => x.remove());
     el.querySelectorAll('img[src^="/assets/"]').forEach(i => { i.src = map[i.getAttribute('src')] || i.src; });
     [el, ...el.querySelectorAll('[style]')].forEach(e => { const st = e.getAttribute('style'); if (st && st.includes('/assets/')) e.setAttribute('style', mapUrl(st)); });
     el.querySelectorAll('a[href^="https://themotortradeaccountants.co.uk/"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('https://themotortradeaccountants.co.uk', '')));
