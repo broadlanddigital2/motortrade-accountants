@@ -209,7 +209,9 @@ async function build(slug) {
   };
   const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map(s => '<script type="application/ld+json">' + mapUrl(s.textContent).replace(/</g, '\\u003c') + '</script>').join('');
   const services = SERVICES.map(s => [s[0], s[1], s[2], s[3], map['/assets/' + s[4]] || W + '/assets/' + s[4], s[5]]);
-  const script = '<script>(' + pageScript.toString() + ')(' + JSON.stringify({ services, crm: CRM }).replace(/</g, '\\u003c') + ');</script>';
+  // Base64 so WordPress's content filters (which turn & into &#038;) can't alter the code.
+  const code = '(' + pageScript.toString() + ')(' + JSON.stringify({ services, crm: CRM }) + ');';
+  const script = '<script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(code))) + '"))))()</script>';
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
   const blocks = sections.map((s, i) => block((i === 0 ? '<style>' + imports + scoped + '</style>' + ld : '') + '<div class="mta-lp ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
