@@ -37,5 +37,5 @@
 .mta-lead-done .lf-tick:after{content:"";width:22px;height:12px;border-left:4px solid #153923;border-bottom:4px solid #153923;transform:rotate(-45deg) translate(2px,-2px)}
 .mta-lead-done h3{font-size:22px;margin:0 0 8px;color:#153923}
 .mta-lead-done p{font-size:15px;line-height:1.5;margin:0;color:#4a544e}
-@media(max-width:400px){.mta-lead .lf-chips.lf-3{grid-template-columns:1fr 1fr}.mta-lead .lf-chips.lf-t3{grid-template-columns:1fr 1fr 1fr}.mta-lead .lf-chips.lf-t3 .lf-chip span{font-size:13px;padding:6px 4px}}
+@media(max-width:400px){.mta-lead .lf-chips.lf-3{grid-template-columns:1fr 1fr}.mta-lead .lf-chips.lf-t3{grid-template-columns:1fr 1fr 1fr}.mta-lead .lf-chips.lf-t3 .lf-chip span{font-size:13px;padding:6px 2px;white-space:nowrap}}
 @media(min-width:782px){.mta-lead{padding:0 8px}}

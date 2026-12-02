@@ -3,7 +3,7 @@
   var embed=document.querySelector('.entry-content .mta-jotform-embed');
   if(!embed||document.querySelector('.mta-lead'))return;
   var m=document.title.match(/Accountants\s+(.+?)\s*\|/),city=m?m[1]:'';
-  var types=['Used car sales','Workshop','Bodyshop','MOT centre','Mix','Other'],turn=['Less than £250k','£250k–£1m','£1m–£5m','£5m–£10m','£10m+'];
+  var types=['Used car sales','Workshop','Bodyshop','MOT centre','Mix','Other'],turn=['Under £250k','£250k–1m','£1m–5m','£5m–10m','£10m+'];
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var chips=function(name,list,cls){return '<div class="lf-chips '+(cls||'')+'">'+list.map(function(v){return '<label class="lf-chip"><input type="radio" name="'+name+'" value="'+esc(v)+'"><span>'+esc(v)+'</span></label>'}).join('')+'</div>'};
   var err=function(id,t){return '<p class="lf-err" id="'+id+'-e">'+t+'</p>'};
