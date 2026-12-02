@@ -13,19 +13,27 @@ function mtaMotion(targets){
     var sweep=function(){document.querySelectorAll('.mta-rv:not(.mta-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*0.97&&r.bottom>0)el.classList.add('mta-in')})};
     addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep);setTimeout(sweep,800);
   }
+  // FAQs: the answer itself slides open (height, margin and opacity), so it works even when the card is
+  // already stretched to its row's height in a grid.
   document.querySelectorAll('.entry-content details').forEach(function(d){
     var s=d.querySelector('summary');if(!s||d.dataset.mtaSlide)return;d.dataset.mtaSlide='1';
     s.addEventListener('click',function(e){
       if(reduce||!d.animate)return;
       e.preventDefault();
-      if(d._a)d._a.cancel();
-      var start=d.offsetHeight,opening=!d.open,end;
-      if(opening){d.open=true;end=d.offsetHeight}else{d.open=false;end=d.offsetHeight;d.open=true}
-      d.style.overflow='hidden';
-      d._a=d.animate({height:[start+'px',end+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
-      var body=[].slice.call(d.children).filter(function(c){return c!==s});
-      body.forEach(function(c){c.animate({opacity:opening?[0,1]:[1,0],transform:opening?['translateY(-6px)','none']:['none','translateY(-6px)']},{duration:300,easing:'ease'})});
-      d._a.onfinish=function(){d._a=null;d.style.overflow='';if(!opening)d.open=false};
+      if(d._busy)return;
+      var opening=!d.open;
+      if(opening)d.open=true;
+      var body=[].slice.call(d.children).filter(function(c){return c!==s&&c.offsetParent!==null||c!==s&&opening});
+      if(!body.length){if(!opening)d.open=false;return}
+      d._busy=true;var left=body.length;
+      body.forEach(function(c){
+        var cs=getComputedStyle(c),h=c.offsetHeight,mt=cs.marginTop,mb=cs.marginBottom,pt=cs.paddingTop,pb=cs.paddingBottom;
+        var shut={height:'0px',marginTop:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0};
+        var full={height:h+'px',marginTop:mt,marginBottom:mb,paddingTop:pt,paddingBottom:pb,opacity:1};
+        c.style.overflow='hidden';
+        var a=c.animate(opening?[shut,full]:[full,shut],{duration:opening?420:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+        a.onfinish=a.oncancel=function(){c.style.overflow='';if(--left===0){d._busy=false;if(!opening)d.open=false}};
+      });
     });
   });
 }
