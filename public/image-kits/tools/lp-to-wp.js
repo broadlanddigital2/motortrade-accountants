@@ -191,7 +191,7 @@ function pageScript(cfg) {
       if (!r.ok) throw new Error(r.status);
       (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form: f.page === 'margin-scheme' ? 'margin_check' : 'discovery_call' });
       form.reset(); selfUpdate();
-      say('Your request was submitted. Thank you — we’ll be in touch within 24 hours.');
+      say('Your request was submitted. Thank you — we’ll be in touch within 1 working day.');
     } catch (err) { say('We couldn’t send your request. Please try again or call 01603 904131.'); }
     finally { btn.disabled = false; btn.innerHTML = label; }
   }));

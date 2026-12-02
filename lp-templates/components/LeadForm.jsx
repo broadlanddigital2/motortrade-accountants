@@ -38,7 +38,7 @@ export function LeadForm({mode, page, heading, keyword, city = 'Norwich'}) {
    if (!response.ok) throw new Error('Submission failed');
    const redirect = process.env.NEXT_PUBLIC_THANK_YOU_URL;
    if (redirect) window.location.assign(redirect);
-   else setError('Your request was submitted. Thank you — we’ll be in touch within 24 hours.');
+   else setError('Your request was submitted. Thank you — we’ll be in touch within 1 working day.');
   } catch { setError('We couldn’t send your request. Please try again or call 01603 904131.'); }
   finally { setBusy(false); }
  }
@@ -64,7 +64,7 @@ export function LeadForm({mode, page, heading, keyword, city = 'Norwich'}) {
   {margin && <><input type="hidden" name="self_check_score" value={score} /><input type="hidden" name="self_check_answered" value={answered} /></>}
   {trackingKeys.map(k => <input key={k} type="hidden" name={k} value={attribution[k] || ''} />)}
   <button type="submit" className={`button${quick ? ' dark' : ''}`} disabled={busy}>{busy ? 'Sending…' : margin ? 'Book my free check' : quick ? 'Request my free call' : 'Get my free call'}<span aria-hidden="true">→</span></button>
-  {!quick && <p className="small centred">{margin ? "We'll be in touch within 24 hours. No obligation." : 'Within 24 hours. No obligation.'}<br />Your details are handled under our <a href="https://themotortradeaccountants.co.uk/privacy-policy/">privacy policy</a>.</p>}
+  {!quick && <p className="small centred">{margin ? "We'll be in touch within 1 working day. No obligation." : 'Within 1 working day. No obligation.'}<br />Your details are handled under our <a href="https://themotortradeaccountants.co.uk/privacy-policy/">privacy policy</a>.</p>}
   {error && <p className="form-message" role="status">{error}</p>}
  </form>
  <dialog ref={modal} aria-label="Form preview"><button type="button" className="close" aria-label="Close preview" onClick={()=>modal.current.close()}>×</button><p className="eyebrow">DESIGN PREVIEW</p><h2>Your next step is ready.</h2><p>Enquiry delivery and appointment booking will be connected before launch.</p><p>No details have been sent or saved.</p><button type="button" className="button" onClick={()=>modal.current.close()}>Back to the page</button></dialog>
