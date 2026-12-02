@@ -2,14 +2,14 @@
 @media(max-width:781px){
 /* Same side margins as the landing pages: 22px */
 .entry-content>.alignfull[style*="padding-left:7%"],.entry-content .alignfull[style*="padding-left:7%"]{padding-left:22px!important;padding-right:22px!important}
-.mta-location-hero{padding-left:22px!important;padding-right:22px!important}
+.mta-location-hero,.mta-location-service-cards{padding-left:22px!important;padding-right:22px!important}
 .mta-location-hero>.wp-block-cover__inner-container>.wp-block-columns{padding-left:0!important;padding-right:0!important}
 .mta-location-hero .wp-block-group.has-global-padding:not(.has-background){padding-left:0!important;padding-right:0!important}
 body:has(.mta-location-hero){overflow-x:clip}
 /* Swipe rows: local cards and service cards */
 .mta-swipe{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-22px!important;margin-right:-22px!important;padding:4px 22px 8px!important;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .mta-swipe::-webkit-scrollbar{display:none}
-.mta-swipe>.wp-block-column{flex:0 0 84%!important;max-width:84%;scroll-snap-align:start;min-width:0;margin:0!important}
+.mta-swipe>.wp-block-column{flex:0 0 80%!important;width:80%!important;max-width:80%!important;flex-basis:80%!important;scroll-snap-align:start;min-width:0;margin:0!important}
 .mta-swipe-dots{display:flex;justify-content:center;gap:8px;margin-top:14px!important}
 .mta-swipe-dots button{width:8px;height:8px;min-height:0;border-radius:4px;border:0;padding:0;background:#c9d6bd;cursor:pointer;transition:width .2s,background .2s}
 .mta-swipe-dots button[aria-current=true]{background:#8DC63F;width:22px}
