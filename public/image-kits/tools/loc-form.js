@@ -20,7 +20,7 @@
    +'<label class="lf-check"><input type="checkbox" name="marketing" value="yes"><span>I give permission to email me news and information about The Motor Trade Accountants services.</span></label>'
    +'<div class="lf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>'
    +'<button type="submit" class="lf-btn">Request a discovery call</button>'
-   +'<p class="lf-note">We’ll be in touch within 24 hours. No obligation.</p>';
+   +'<p class="lf-note">We’ll be in touch within 1 working day. No obligation.</p>';
   embed.style.display='none';embed.setAttribute('data-mta-hidden','jotform');
   embed.parentNode.insertBefore(f,embed);
 
