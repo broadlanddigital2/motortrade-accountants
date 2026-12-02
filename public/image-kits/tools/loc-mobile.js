@@ -9,6 +9,9 @@ function mtaMotion(targets){
       var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
       el.classList.add('mta-rv');el.style.transitionDelay=Math.min(sib,4)*70+'ms';io.observe(el);
     });
+    // Fallback so nothing can stay hidden: anything scrolled into view is shown.
+    var sweep=function(){document.querySelectorAll('.mta-rv:not(.mta-in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*0.97&&r.bottom>0)el.classList.add('mta-in')})};
+    addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep);setTimeout(sweep,800);
   }
   document.querySelectorAll('.entry-content details').forEach(function(d){
     var s=d.querySelector('summary');if(!s||d.dataset.mtaSlide)return;d.dataset.mtaSlide='1';
