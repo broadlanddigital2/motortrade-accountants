@@ -36,7 +36,7 @@ function scopeSel(sel, pageClass) {
     if (s === '*') return '.mta-lp,.mta-lp *';
     if (/^(html|body)[\s>]/.test(s)) s = s.replace(/^(html|body)\s*>?\s*/, '');
     if (/^\.(location-page|margin-page)/.test(s)) return '.mta-lp' + s;
-    if (/^(header|footer|\.head\b|\.footer-|\.compact|dialog|\.close\b|\.mta-site-footer)/.test(s)) return null;
+    if (/^(footer|\.footer-|dialog|\.close\b|\.mta-site-footer)/.test(s)) return null;
     if (/^::?backdrop/.test(s)) return null;
     return '.mta-lp ' + s;
   }).filter(Boolean).join(',');
@@ -216,9 +216,16 @@ async function build(slug) {
 
   const scoped = scopeCss(css, pageClass, mapUrl)
     + '.mta-lp{margin-top:0!important;margin-bottom:0!important;position:relative}'
+    // The landing page's own header (logo, phone, book button) replaces the theme header, as on the original pages.
+    + 'body:has(.mta-lp.lp-head) .wp-site-blocks>header.wp-block-template-part{display:none!important}'
+    + 'body:has(.mta-lp.lp-head) .wp-site-blocks>main{margin-top:0!important}'
+    + '.mta-lp.lp-head{position:sticky!important;top:var(--wp-admin--admin-bar--height,0px);z-index:60}'
+    + '.mta-lp.lp-head header{position:relative;top:auto}.mta-lp .head img{display:block}'
     + '.mta-lp .mobile-bar.hidden{display:none!important}.mta-lp .form-message{margin-top:12px;font-weight:600}';
 
   // Page content: each section in its own block, links made relative to the site.
+  const head = root.querySelector('header');
+  if (head) { const img = head.querySelector('img[src^="/assets/"]'); if (img) { paths.add(img.getAttribute('src')); if (!map[img.getAttribute('src')]) map[img.getAttribute('src')] = (await upload(img.getAttribute('src'), img.alt)).url; } }
   const sections = [...root.querySelectorAll(':scope > main > *, :scope > .mobile-bar')];
   const fix = el => {
     el.querySelectorAll('dialog').forEach(x => x.remove());
@@ -233,7 +240,8 @@ async function build(slug) {
   const code = '(' + pageScript.toString() + ')(' + JSON.stringify({ services, crm: CRM }) + ');';
   const script = '<script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(code))) + '"))))()</script>';
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
-  const blocks = sections.map((s, i) => block((i === 0 ? imports + '<style>' + scoped + '</style>' + ld : '') + '<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
+  const blocks = sections.map((s, i) => block('<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
+  blocks.unshift(block(imports + '<style>' + scoped + '</style>' + ld + (head ? '<div class="mta-lp alignfull lp-head ' + pageClass + '">' + fix(head) + '</div>' : '')));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
 }
 
