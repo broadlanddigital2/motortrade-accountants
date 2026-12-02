@@ -22,12 +22,21 @@ const REDIRECTS = {
   "/contact/": "/contact-us/",
 };
 
-// PPC landing pages (built from lp-templates/). Each keyword variant is its own static page;
-// ?kw=<variant> on the base URL redirects there, keeping gclid, UTM and every other parameter.
+// PPC landing pages (built from lp-templates/). Each ad group has its own keyword-led page, e.g.
+// /lp/motor-trade-accountants/. The original /lp/uk/ and /lp/margin-scheme/ addresses (and their ?kw= variants)
+// redirect to the new ones, keeping gclid, UTM and every other parameter.
+const LP_MOVED = {
+  "/lp/uk/": { "": "/lp/motor-trade-accountants/", "motor-trade": "/lp/motor-trade-accountants/", automotive: "/lp/automotive-accountants/", dealership: "/lp/dealership-accountants/", "used-car": "/lp/used-car-dealer-accountants/" },
+  "/lp/uk/automotive/": { "": "/lp/automotive-accountants/" },
+  "/lp/uk/dealership/": { "": "/lp/dealership-accountants/" },
+  "/lp/uk/used-car/": { "": "/lp/used-car-dealer-accountants/" },
+  "/lp/margin-scheme/": { "": "/lp/vat-margin-scheme-accountants/", "margin-scheme-accountants": "/lp/vat-margin-scheme-accountants/", "vat-margin-scheme": "/lp/vat-margin-scheme/", "second-hand": "/lp/second-hand-car-margin-scheme/", calculator: "/lp/vat-margin-scheme-calculator/" },
+  "/lp/margin-scheme/vat-margin-scheme/": { "": "/lp/vat-margin-scheme/" },
+  "/lp/margin-scheme/second-hand/": { "": "/lp/second-hand-car-margin-scheme/" },
+  "/lp/margin-scheme/calculator/": { "": "/lp/vat-margin-scheme-calculator/" },
+};
 const LP_VARIANTS = {
-  "/lp/uk/": { automotive: "automotive/", dealership: "dealership/", "used-car": "used-car/" },
   "/lp/norwich/": { automotive: "automotive/" },
-  "/lp/margin-scheme/": { "vat-margin-scheme": "vat-margin-scheme/", "second-hand": "second-hand/", calculator: "calculator/" },
 };
 
 const PROXY_PREFIXES = ["/wp-admin/admin-ajax.php", "/wp-json/"];
@@ -49,6 +58,13 @@ export default {
     if (to) return Response.redirect(new URL(to + url.search, url).toString(), 301);
 
     const base = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+    const moved = LP_MOVED[base];
+    if (moved) {
+      const kw = url.searchParams.get("kw") || "";
+      const target = moved[kw] || moved[""];
+      url.searchParams.delete("kw");
+      return Response.redirect(new URL(target + url.search, url).toString(), 301);
+    }
     const variants = LP_VARIANTS[base];
     if (variants) {
       const target = variants[url.searchParams.get("kw") || ""];

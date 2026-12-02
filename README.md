@@ -11,11 +11,17 @@ A static copy of https://themotortradeaccountants.co.uk (WordPress), taken 17 No
 
 | Page | URL | Variant links (redirect to) |
 | --- | --- | --- |
-| National (launch) | `/lp/uk/` | `?kw=automotive` → `/lp/uk/automotive/`, `?kw=dealership` → `/lp/uk/dealership/`, `?kw=used-car` → `/lp/uk/used-car/` |
-| Norwich location | `/lp/norwich/` | `?kw=automotive` → `/lp/norwich/automotive/` |
-| VAT margin scheme | `/lp/margin-scheme/` | `?kw=vat-margin-scheme` → `/lp/margin-scheme/vat-margin-scheme/`, `?kw=second-hand` → `/lp/margin-scheme/second-hand/` |
+| National: motor trade | `/lp/motor-trade-accountants/` | was `/lp/uk/` |
+| National: automotive | `/lp/automotive-accountants/` | was `/lp/uk/automotive/` |
+| National: dealership | `/lp/dealership-accountants/` | was `/lp/uk/dealership/` |
+| National: used car dealer | `/lp/used-car-dealer-accountants/` | was `/lp/uk/used-car/` |
+| VAT: hiring | `/lp/vat-margin-scheme-accountants/` | was `/lp/margin-scheme/` |
+| VAT: scheme research | `/lp/vat-margin-scheme/` | was `/lp/margin-scheme/vat-margin-scheme/` |
+| VAT: used car VAT | `/lp/second-hand-car-margin-scheme/` | was `/lp/margin-scheme/second-hand/` |
+| VAT: calculator | `/lp/vat-margin-scheme-calculator/` | was `/lp/margin-scheme/calculator/` |
+| Norwich location (not in use) | `/lp/norwich/` | `?kw=automotive` → `/lp/norwich/automotive/` |
 
-The redirects keep every query parameter (gclid, UTM), and all `/lp/` pages send `X-Robots-Tag: noindex`.
+The old addresses (and their `?kw=` variants) 301-redirect to the new ones, keeping every query parameter (gclid, UTM), and all `/lp/` pages send `X-Robots-Tag: noindex`.
 
 **Forms → CRM:** the landing page forms post to the Worker's `/api/lead` (`lead-form.js`; set at build time by `lp-templates/.env.production`). It checks the fields and sends each enquiry into the CRM on its own channel, **Motortrade Accountants PPC Landing Pages**, separate from the main website form and the enquiry bot. The page address keeps the ad click (gclid, `ag`, UTM). The CRM emails the channel's alert address: Justin while testing, `enquire@themotortradeaccountants.co.uk` at launch (CRM → channel settings). The main WordPress form isn't connected yet; its CRM channel ("Main Website Form") is ready.
 
