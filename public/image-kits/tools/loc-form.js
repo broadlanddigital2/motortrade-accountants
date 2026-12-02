@@ -11,7 +11,7 @@
   var old=document.querySelector('.mta-lp form[data-lead-form]:not(.quick)');
   var optsOf=function(sel){return sel?[].slice.call(sel.options).filter(function(o){return o.value}).map(function(o){return o.textContent.trim()}):[]};
   if(embed){
-    card=embed.parentNode;anchor=embed;
+    card=embed.parentNode;anchor=embed;if(!card.id)card.id='discovery';card.style.scrollMarginTop='100px';
     cfg={kind:'location',key:KEYS.site,city:m&&!/UK/.test(m[1])?m[1]:'',form_name:'location_discovery_call',lead_source:'location_page',
       button:'Request a discovery call',doneTitle:'Discovery Call Submission',doneWhat:'your discovery call',formLabel:'Request a discovery call'};
     cfg.subject='Discovery call request'+(cfg.city?': '+cfg.city:'');
@@ -21,6 +21,7 @@
     card=document.createElement('div');card.className=old.className+' mta-lead-card';
     [].slice.call(old.children,0,3).forEach(function(c){if(/^(P|H2|H3)$/.test(c.tagName))card.appendChild(c.cloneNode(true))});
     old.parentNode.insertBefore(card,old.nextSibling);old.style.display='none';old.setAttribute('aria-hidden','true');
+    if(old.id){card.id=old.id;old.removeAttribute('id')}card.style.scrollMarginTop='100px';
     anchor=null;
     var city=old.elements.city?old.elements.city.value:'';
     cfg={kind:margin?'margin':'lp',key:KEYS.lp,kw:old.elements.kw?old.elements.kw.value:'',city:city,
