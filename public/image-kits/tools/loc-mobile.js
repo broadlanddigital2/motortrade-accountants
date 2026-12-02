@@ -1,3 +1,31 @@
+// Shared by the landing pages and location pages: fade-up on scroll, and FAQs that slide open.
+function mtaMotion(targets){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('mta-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    targets.forEach(function(el,i){
+      var r=el.getBoundingClientRect();
+      if(r.top<innerHeight&&r.bottom>0)return; // already on screen: leave as is
+      var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
+      el.classList.add('mta-rv');el.style.transitionDelay=Math.min(sib,4)*70+'ms';io.observe(el);
+    });
+  }
+  document.querySelectorAll('.entry-content details').forEach(function(d){
+    var s=d.querySelector('summary');if(!s||d.dataset.mtaSlide)return;d.dataset.mtaSlide='1';
+    s.addEventListener('click',function(e){
+      if(reduce||!d.animate)return;
+      e.preventDefault();
+      if(d._a)d._a.cancel();
+      var start=d.offsetHeight,opening=!d.open,end;
+      if(opening){d.open=true;end=d.offsetHeight}else{d.open=false;end=d.offsetHeight;d.open=true}
+      d.style.overflow='hidden';
+      d._a=d.animate({height:[start+'px',end+'px']},{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
+      var body=[].slice.call(d.children).filter(function(c){return c!==s});
+      body.forEach(function(c){c.animate({opacity:opening?[0,1]:[1,0],transform:opening?['translateY(-6px)','none']:['none','translateY(-6px)']},{duration:300,easing:'ease'})});
+      d._a.onfinish=function(){d._a=null;d.style.overflow='';if(!opening)d.open=false};
+    });
+  });
+}
 (function(){
   var rows=document.querySelectorAll('.entry-content .mta-local-cards,.entry-content .mta-service-card-row');
   rows.forEach(function(row){
@@ -10,4 +38,11 @@
     function mark(){var c=row.children[0];if(!c)return;var step=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(row).columnGap)||0);var a=Math.min(n-1,Math.round(row.scrollLeft/step));btns.forEach(function(b,j){if(j===a)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
     row.addEventListener('scroll',mark,{passive:true});mark();
   });
+  // Fade-up targets: the parts of every section below the hero.
+  var t=[];
+  document.querySelectorAll('.entry-content .alignfull:not(.mta-location-hero)').forEach(function(sec){
+    if(sec.querySelector(':scope > .alignfull'))return;
+    [].forEach.call(sec.children,function(c){if(c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'&&c.offsetHeight)t.push(c)});
+  });
+  mtaMotion(t);
 })();

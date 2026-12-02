@@ -41,3 +41,22 @@ body:has(.mta-location-hero){overflow-x:clip}
 .mta-faq-card summary::after{width:28px!important;height:28px!important;font-size:22px!important;top:-2px!important}
 .mta-faq-card>p{font-size:16px!important;margin-top:12px!important}
 }
+/* FAQ +/− drawn with CSS so it sits dead centre in the green circle */
+.mta-faq-card summary::after{content:""!important;background:linear-gradient(#272525,#272525) center/12px 2px no-repeat,linear-gradient(#272525,#272525) center/2px 12px no-repeat,#8DC63F!important}
+.mta-faq-card[open] summary::after{content:""!important;background:linear-gradient(#272525,#272525) center/12px 2px no-repeat,#8DC63F!important}
+/* Sections fade up as they scroll into view (only when the visitor allows motion) */
+@media (prefers-reduced-motion:no-preference){
+.mta-rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.mta-rv.mta-in{opacity:1;transform:none}
+}
+/* Mobile hero: the photo as a clear band behind the headline instead of stretched over the whole hero; tighter text */
+@media(max-width:781px){
+.mta-location-hero{min-height:0!important;padding-top:0!important;padding-bottom:28px!important;background:#101D17!important}
+.mta-location-hero>img.wp-block-cover__image-background{height:340px!important;bottom:auto!important;object-fit:cover!important;object-position:center!important}
+.mta-location-hero>.wp-block-cover__background{opacity:1!important;background:linear-gradient(180deg,rgba(16,29,23,.35) 0,rgba(16,29,23,.62) 200px,#101D17 340px)!important}
+.mta-location-hero>.wp-block-cover__inner-container{padding-top:28px!important}
+.mta-location-hero h1{font-size:30px!important;line-height:1.15!important;margin-bottom:14px!important}
+.mta-location-hero .wp-block-column:first-child p{font-size:16px!important;line-height:1.5!important;margin-bottom:12px!important}
+.mta-location-hero .wp-block-column:first-child ul,.mta-location-hero .wp-block-column:first-child li{font-size:15px!important}
+.mta-location-hero .wp-block-columns{gap:22px!important}
+}
