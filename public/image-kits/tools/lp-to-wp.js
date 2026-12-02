@@ -119,7 +119,7 @@ function pageScript(cfg) {
       if (margin <= 0 && selling > 0) { const n = document.createElement('p'); n.className = 'calc-note'; n.textContent = 'Sold at a loss or break-even: no VAT is due on this car. Under the standard margin scheme, the loss can’t be set against other sales.'; res.insertBefore(n, btn); }
       if (costs > 0 && under > 0.004) { const w = document.createElement('div'); w.className = 'calc-warning'; w.innerHTML = '<strong>Watch out:</strong> adding the ' + money(costs) + ' of repairs and prep to the purchase price would cut the VAT to ' + money(wv) + ', under-declaring <b>' + money(under) + '</b> on this one car. HMRC excludes these costs from the margin; their VAT is reclaimed separately under normal rules.'; res.insertBefore(w, btn); }
     };
-    calc.addEventListener('input', () => { draw(); if (!tracked) { tracked = true; (window.dataLayer = window.dataLayer || []).push({ event: 'calculator_use' }); } });
+    calc.addEventListener('input', () => { draw(); if (!tracked) { tracked = true; window.mtaTrack && mtaTrack('calculator_use', { form_name: 'margin_scheme_calculator' }); } });
   }
 
   // Services explorer.
@@ -189,7 +189,7 @@ function pageScript(cfg) {
     try {
       const r = await fetch(cfg.crm.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form_key: cfg.crm.key, subject: 'PPC landing page: ' + where, details: lines.join('\n'), email: (f.email || '').toLowerCase(), name: f.name, page_url: page.toString() }) });
       if (!r.ok) throw new Error(r.status);
-      (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form: f.page === 'margin-scheme' ? 'margin_check' : 'discovery_call' });
+      window.mtaTrack && mtaTrack('generate_lead', { form_name: (f.page === 'margin-scheme' ? 'lp_margin_check' : 'lp_discovery_call') + (form.classList.contains('quick') ? '_quick' : ''), lead_source: 'landing_page', self_check_score: f.self_check_score || undefined });
       form.reset(); selfUpdate();
       say('Your request was submitted. Thank you — we’ll be in touch within 1 working day.');
     } catch (err) { say('We couldn’t send your request. Please try again or call 01603 904131.'); }

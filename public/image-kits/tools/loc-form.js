@@ -72,7 +72,7 @@
     var btn=f.querySelector('.lf-btn');btn.disabled=true;btn.innerHTML='<span class="lf-spin" aria-hidden="true"></span>Sending…';
     fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form_key:KEY,subject:'Discovery call request'+(city?': '+city:''),details:lines.join('\n'),email:val('email').toLowerCase(),name:val('first')+' '+val('last'),page_url:page.toString()})})
     .then(function(r){if(!r.ok)throw new Error(r.status);
-      (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form:'location_discovery_call',city:city});
+      window.mtaTrack&&mtaTrack('generate_lead',{form_name:'location_discovery_call',lead_source:'location_page',location:city});
       showDone(val('first'));
     }).catch(function(){btn.disabled=false;btn.textContent='Request a discovery call';sum.textContent='We couldn’t send your request just now. Please try again, or call 01603 904131.';sum.classList.add('on');sum.focus()});
   });
