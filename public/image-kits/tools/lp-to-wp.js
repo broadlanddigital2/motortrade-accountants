@@ -256,6 +256,11 @@ async function build(slug) {
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
   const blocks = sections.map((s, i) => block('<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
   blocks.unshift(block(imports + '<style>' + scoped + '</style>' + ld + (head ? '<div class="mta-lp alignfull lp-head ' + pageClass + '">' + fix(head) + '</div>' : '')));
+  // The new discovery call / margin check form (shared with the location pages) replaces the built-in main form.
+  const nc = { cache: 'no-store' };
+  const fcss = await fetch(W + '/image-kits/tools/loc-form.css', nc).then(r => r.text());
+  const fjs = await fetch(W + '/image-kits/tools/loc-form.js', nc).then(r => r.text());
+  blocks.push(block('<!-- mta-lp-form --><style id="mta-lp-form">' + fcss.replace(/\s*\n\s*/g, '') + '</style><script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(fjs))) + '"))))()</script><!-- /mta-lp-form -->'));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
 }
 
