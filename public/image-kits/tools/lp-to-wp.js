@@ -1,0 +1,237 @@
+// Copies a built PPC landing page (Worker /lp/{slug}/) into WordPress as a draft child of the private "lp" page.
+// Runs in the logged-in staging admin tab: window.__lp2wp.run(slug) -> {id, link, preview}.
+(() => {
+const W = 'https://motortrade-accountants.justin-b8f.workers.dev';
+const SERVICES = [["Accounts & tax returns", "Your numbers, in good order.", "Clear accounts and timely returns, shaped around your motor trade business. We help turn the paperwork into a financial picture you can understand.", ["Year-end accounts", "Tax return support", "Clear explanations"], "section-accounts.webp", "Accounts paperwork and a calculator on an organised desk"], ["VAT & margin scheme", "Get the detail right.", "Used vehicle stock brings its own VAT considerations. Get specialist support with your reporting, records and the treatment of eligible vehicles.", ["VAT reporting", "Margin scheme guidance", "Stock record reviews"], "section-vat.webp", "Car keys and a sales invoice beside a calculator"], ["Stock & stocking finance", "See beyond the forecourt.", "Understand how your stock, funding and cash flow fit together, so you can make better-informed buying and selling decisions.", ["Stock visibility", "Funding commitments", "Cash flow insight"], "section-stock.webp", "Used car stock on a forecourt"], ["Payroll", "Look after the people behind you.", "Help keeping your team’s pay and payroll obligations in order, leaving you more time to manage the workshop or dealership.", ["Payroll support", "Pay information", "Ongoing guidance"], "section-payroll.webp", "Garage team talking at a workbench"], ["Management accounts", "Know where you stand.", "Regular financial information helps you understand performance, spot changes and make decisions before year-end arrives.", ["Regular reporting", "Performance insight", "Practical conversations"], "section-management.webp", "Garage owner reviewing management accounts on a laptop"], ["Tax planning", "Fewer surprises. More forward thinking.", "Plan ahead for tax with specialist support that considers your business and individual circumstances.", ["Forward planning", "Tax position reviews", "Specialist advice"], "section-tax.webp", "Tax planning paperwork on a desk"], ["Business development", "Make room for what’s next.", "Practical guidance as your business grows and changes, from understanding your current performance to considering your next move.", ["Growth conversations", "Business performance", "Informed decisions"], "section-growth.webp", "A new workshop bay being fitted out"], ["Business protection", "Think beyond today.", "Consider risk, safeguard assets and plan for the future with advice focused on the long-term stability of your motor trade business.", ["Risk considerations", "Asset protection planning", "Long-term support"], "section-protection.webp", "Vehicle keys being locked in a key cabinet"]];
+const CRM = { url: 'https://dipjypzrfigkzuarlsov.supabase.co/functions/v1/inbound-webform-email', key: 'd4b7e1a9-2c3f-4e58-9a61-0b7c5d2e8f34' };
+let nonce;
+const api = async (path, opt = {}) => {
+  nonce = nonce || await fetch('/wp-admin/admin-ajax.php?action=rest-nonce').then(r => r.text());
+  const r = await fetch('/wp-json/wp/v2/' + path, { ...opt, headers: { 'X-WP-Nonce': nonce, ...(opt.body && !(opt.body instanceof Blob) ? { 'Content-Type': 'application/json' } : {}), ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(path + ' ' + r.status + ' ' + (j.message || ''));
+  return j;
+};
+
+// ---- images: one WordPress media item per /assets/ file, reused across pages ----
+const media = {};
+async function upload(path, alt) {
+  if (media[path]) return media[path];
+  const name = path.split('/').pop();
+  const base = name.replace(/\.[a-z0-9]+$/i, '');
+  const found = (await api('media?per_page=20&search=' + encodeURIComponent(base))).find(m => m.source_url.split('/').pop() === name || m.source_url.split('/').pop().replace(/-\d+(\.[a-z]+)$/, '$1') === name && m.slug === base.toLowerCase());
+  if (found) return (media[path] = { id: found.id, url: found.source_url });
+  const blob = await fetch(W + path).then(r => { if (!r.ok) throw new Error('asset ' + path + ' ' + r.status); return r.blob(); });
+  const m = await api('media', { method: 'POST', body: blob, headers: { 'Content-Disposition': 'attachment; filename="' + name + '"', 'Content-Type': blob.type || 'image/webp' } });
+  if (alt) await api('media/' + m.id, { method: 'POST', body: JSON.stringify({ alt_text: alt }) });
+  return (media[path] = { id: m.id, url: m.source_url });
+}
+
+// ---- styles: scope the page's CSS to .mta-lp so it never touches the theme ----
+function scopeSel(sel, pageClass) {
+  return sel.split(',').map(s => {
+    s = s.trim();
+    if (!s) return s;
+    if (/^(html|body|:root)$/.test(s)) return '.mta-lp';
+    if (s === '*') return '.mta-lp,.mta-lp *';
+    if (/^(html|body)[\s>]/.test(s)) s = s.replace(/^(html|body)\s*>?\s*/, '');
+    if (/^\.(location-page|margin-page)/.test(s)) return '.mta-lp' + s;
+    if (/^(header|footer|\.head\b|\.footer-|\.compact|dialog|\.close\b|\.mta-site-footer)/.test(s)) return null;
+    if (/^::?backdrop/.test(s)) return null;
+    return '.mta-lp ' + s;
+  }).filter(Boolean).join(',');
+}
+function scopeRules(rules, pageClass, mapUrl) {
+  let out = '';
+  for (const r of rules) {
+    if (r instanceof CSSStyleRule) {
+      const sel = scopeSel(r.selectorText, pageClass);
+      if (sel) out += sel + '{' + mapUrl(r.style.cssText) + '}';
+    } else if (r instanceof CSSMediaRule) {
+      const inner = scopeRules(r.cssRules, pageClass, mapUrl);
+      if (inner) out += '@media ' + r.conditionText + '{' + inner + '}';
+    } else if (r instanceof CSSSupportsRule) {
+      out += '@supports ' + r.conditionText + '{' + scopeRules(r.cssRules, pageClass, mapUrl) + '}';
+    } else if (!(r instanceof CSSImportRule)) out += mapUrl(r.cssText);
+  }
+  return out;
+}
+
+// ---- the script each WordPress page carries (forms to the CRM, self-check, calculator, services, mobile bar) ----
+function pageScript(cfg) {
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const track = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  const q = new URLSearchParams(location.search);
+  $$('[data-lead-form]').forEach(f => track.forEach(k => { if (f.elements[k] && q.get(k)) f.elements[k].value = q.get(k); }));
+
+  // Self-check: progress, message and the score sent with the form.
+  const self = document.getElementById('self-form');
+  function selfUpdate() {
+    if (!self) return;
+    const answers = [0, 1, 2, 3, 4].map(i => (self.querySelector('input[name="answer-' + i + '"]:checked') || {}).value || null);
+    const answered = answers.filter(Boolean).length, score = answers.filter(a => a && a !== 'yes').length;
+    const msg = answered === 0 ? 'Two or more “No” or “Not sure”? Book a free check.' : answered < 5 ? 'Keep going to see where a specialist check could help.' : score >= 2 ? score + ' answers to take a closer look at. Let’s check your margin scheme.' : score === 1 ? 'One point worth a closer look. A free check can help.' : 'Your answers look encouraging. A review of your records can help confirm the detail.';
+    const p = document.getElementById('check-progress'), r = document.getElementById('check-result');
+    if (p) p.textContent = answered + ' OF 5 ANSWERED';
+    if (r) r.textContent = msg;
+    const box = self.querySelector('.check-result'); if (box) box.classList.toggle('engaged', answered >= 3);
+    $$('[data-lead-form]').forEach(f => { if (f.elements.self_check_score) { f.elements.self_check_score.value = answered ? score : ''; f.elements.self_check_answered.value = answered; } });
+  }
+  if (self) { self.addEventListener('change', selfUpdate); self.addEventListener('submit', e => e.preventDefault()); }
+
+  // Margin scheme calculator.
+  const calc = document.querySelector('.calc');
+  if (calc) {
+    const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2 });
+    const money = n => gbp.format(Math.round(n * 100) / 100);
+    const parse = v => { const n = parseFloat(String(v).replace(/[£,\s]/g, '')); return Number.isFinite(n) && n >= 0 ? n : 0; };
+    const inp = id => document.getElementById(id);
+    let tracked = false;
+    const draw = () => {
+      const purchase = parse(inp('calc-bought').value), selling = parse(inp('calc-sold').value), costs = parse(inp('calc-prep').value);
+      const margin = selling - purchase, vat = margin > 0 ? margin / 6 : 0, kept = margin - vat;
+      const wm = selling - (purchase + costs), wv = wm > 0 ? wm / 6 : 0, under = vat - wv;
+      const res = calc.querySelector('.calc-results');
+      const rows = res.querySelectorAll('.calc-row strong');
+      rows[0].textContent = money(Math.max(margin, 0)); rows[1].textContent = money(vat); rows[2].textContent = money(Math.max(kept, 0));
+      res.querySelectorAll('.calc-note,.calc-warning').forEach(e => e.remove());
+      const btn = res.querySelector('.button');
+      if (margin <= 0 && selling > 0) { const n = document.createElement('p'); n.className = 'calc-note'; n.textContent = 'Sold at a loss or break-even: no VAT is due on this car. Under the standard margin scheme, the loss can’t be set against other sales.'; res.insertBefore(n, btn); }
+      if (costs > 0 && under > 0.004) { const w = document.createElement('div'); w.className = 'calc-warning'; w.innerHTML = '<strong>Watch out:</strong> adding the ' + money(costs) + ' of repairs and prep to the purchase price would cut the VAT to ' + money(wv) + ', under-declaring <b>' + money(under) + '</b> on this one car. HMRC excludes these costs from the margin; their VAT is reclaimed separately under normal rules.'; res.insertBefore(w, btn); }
+    };
+    calc.addEventListener('input', () => { draw(); if (!tracked) { tracked = true; (window.dataLayer = window.dataLayer || []).push({ event: 'calculator_use' }); } });
+  }
+
+  // Services explorer.
+  const menu = document.querySelector('.service-menu');
+  if (menu && cfg.services) {
+    const tabs = $$('.service-tab', menu), panel = document.getElementById('service-panel');
+    const pick = (i, focus) => {
+      const [title, heading, copy, tags, img, alt] = cfg.services[i];
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panel.setAttribute('aria-labelledby', 'service-tab-' + i);
+      const im = panel.querySelector('.service-photo img'); im.src = img; im.alt = alt;
+      panel.querySelector('.service-counter').textContent = String(i + 1).padStart(2, '0') + ' / 0' + cfg.services.length;
+      panel.querySelector('.service-detail .eyebrow').textContent = title;
+      panel.querySelector('.service-detail h3').textContent = heading;
+      panel.querySelector('.service-detail > p:not(.eyebrow)').textContent = copy;
+      const ul = panel.querySelector('.service-detail ul'); ul.innerHTML = ''; tags.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => {
+        const n = tabs.length, k = e.key;
+        const next = k === 'ArrowDown' || k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowUp' || k === 'ArrowLeft' ? (i + n - 1) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (next < 0) return; e.preventDefault(); pick(next, true);
+      });
+    });
+  }
+
+  // Mobile bar hides while a form is on screen.
+  const bar = document.querySelector('.mta-lp .mobile-bar');
+  if (bar && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle('hidden', seen.size > 0); });
+    $$('[data-lead-form]').forEach(f => io.observe(f));
+  }
+
+  // Lead forms: straight into the CRM's PPC landing pages channel.
+  const LABELS = [['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'], ['business', 'Business type'], ['turnover', 'Annual turnover'], ['cars_sold', 'Cars sold per month'], ['vat_registered', 'VAT registered'], ['self_check_score', 'Self-check score'], ['self_check_answered', 'Self-check questions answered'], ['newsletter', 'Newsletter'], ['city', 'Landing page area'], ['kw', 'Landing page wording']];
+  const clean = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 500);
+  $$('[data-lead-form]').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let msg = form.querySelector('.form-message');
+    const say = t => { if (!msg) { msg = document.createElement('p'); msg.className = 'form-message'; msg.setAttribute('role', 'status'); form.appendChild(msg); } msg.textContent = t; };
+    const f = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, clean(v)]));
+    const digits = (f.phone || '').replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) { say('Please enter a valid phone number with 10–15 digits.'); form.elements.phone.focus(); return; }
+    if ((f.name || '').length < 2) { say('Please enter your name.'); return; }
+    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) { say('Please enter a valid email address.'); return; }
+    const page = new URL(location.href);
+    track.forEach(k => { if (f[k] && !page.searchParams.has(k)) page.searchParams.set(k, f[k]); });
+    const where = f.page === 'margin-scheme' ? 'VAT margin scheme' : f.city === 'UK' || !f.city ? 'UK' : f.city;
+    const lines = LABELS.filter(([k]) => f[k]).map(([k, l]) => l + ': ' + (k === 'newsletter' ? (f[k] === 'yes' ? 'Yes, opted in' : f[k]) : f[k]));
+    lines.push('Form: ' + (f.page === 'margin-scheme' ? 'Free margin scheme check' : 'Free discovery call') + ' (' + page.pathname + ')');
+    const btn = form.querySelector('button[type=submit]'), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch(cfg.crm.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form_key: cfg.crm.key, subject: 'PPC landing page: ' + where, details: lines.join('\n'), email: (f.email || '').toLowerCase(), name: f.name, page_url: page.toString() }) });
+      if (!r.ok) throw new Error(r.status);
+      (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form: f.page === 'margin-scheme' ? 'margin_check' : 'discovery_call' });
+      form.reset(); selfUpdate();
+      say('Your request was submitted. Thank you — we’ll be in touch within 24 hours.');
+    } catch (err) { say('We couldn’t send your request. Please try again or call 01603 904131.'); }
+    finally { btn.disabled = false; btn.innerHTML = label; }
+  }));
+}
+
+// ---- build one page ----
+async function build(slug) {
+  const html = await fetch(W + '/lp/' + slug + '/').then(r => r.text());
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  const root = d.querySelector('.location-page, .margin-page');
+  const pageClass = root.classList.contains('margin-page') ? 'margin-page' : 'location-page';
+  const title = d.title, desc = d.querySelector('meta[name=description]')?.content || '';
+  const ogPath = new URL(d.querySelector('meta[property="og:image"]')?.content || W + '/assets/lp/og-uk-motor-trade.jpg').pathname;
+
+  // Images used by the page, its CSS and the services explorer.
+  const cssHref = [...d.querySelectorAll('link[rel=stylesheet]')].map(l => l.getAttribute('href'));
+  let css = '';
+  for (const h of cssHref) css += await fetch(W + h).then(r => r.text());
+  const imports = (css.match(/@import url\([^)]+\);?/g) || []).join('');
+  const paths = new Set();
+  const alts = {};
+  root.querySelectorAll('img[src^="/assets/"]').forEach(i => { paths.add(i.getAttribute('src')); alts[i.getAttribute('src')] = i.alt; });
+  root.querySelectorAll('[style*="/assets/"]').forEach(e => (e.getAttribute('style').match(/\/assets\/[^)'"\s]+/g) || []).forEach(p => paths.add(p)));
+  (css.match(/\/assets\/[^)'"\s]+/g) || []).forEach(p => paths.add(p));
+  SERVICES.forEach(s => { paths.add('/assets/' + s[4]); alts['/assets/' + s[4]] = s[5]; });
+  paths.add(ogPath);
+  const map = {};
+  for (const p of paths) {
+    try { map[p] = (await upload(p, alts[p] || '')).url; } catch (e) { console.warn(e.message); }
+  }
+  const mapUrl = s => s.replace(/\/assets\/[^)'"\s]+/g, p => map[p] || W + p).replace(/url\((["']?)\/_next\//g, 'url($1' + W + '/_next/');
+
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css.replace(/@import url\([^)]+\);?/g, ''));
+  const scoped = scopeRules(sheet.cssRules, pageClass, mapUrl)
+    + '.mta-lp{width:100vw;max-width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important;position:relative}'
+    + 'body:has(.mta-lp){overflow-x:clip}.mta-lp .mobile-bar.hidden{display:none!important}.mta-lp .form-message{margin-top:12px;font-weight:600}';
+
+  // Page content: each section in its own block, links made relative to the site.
+  const sections = [...root.querySelectorAll(':scope > main > *, :scope > .mobile-bar')];
+  const fix = el => {
+    el.querySelectorAll('img[src^="/assets/"]').forEach(i => { i.src = map[i.getAttribute('src')] || i.src; });
+    el.querySelectorAll('[style*="/assets/"]').forEach(e => e.setAttribute('style', mapUrl(e.getAttribute('style'))));
+    el.querySelectorAll('a[href^="https://themotortradeaccountants.co.uk/"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('https://themotortradeaccountants.co.uk', '')));
+    return el.outerHTML;
+  };
+  const ld = [...d.querySelectorAll('script[type="application/ld+json"]')].map(s => '<script type="application/ld+json">' + mapUrl(s.textContent).replace(/</g, '\\u003c') + '</script>').join('');
+  const services = SERVICES.map(s => [s[0], s[1], s[2], s[3], map['/assets/' + s[4]] || W + '/assets/' + s[4], s[5]]);
+  const script = '<script>(' + pageScript.toString() + ')(' + JSON.stringify({ services, crm: CRM }).replace(/</g, '\\u003c') + ');</script>';
+  const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
+  const blocks = sections.map((s, i) => block((i === 0 ? '<style>' + imports + scoped + '</style>' + ld : '') + '<div class="mta-lp ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
+  return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
+}
+
+async function parent() {
+  const ex = await api('pages?slug=lp&status=publish,private,draft&context=edit');
+  if (ex.length) return ex[0].id;
+  return (await api('pages', { method: 'POST', body: JSON.stringify({ title: 'Landing pages', slug: 'lp', status: 'private', content: '' }) })).id;
+}
+
+async function run(slug) {
+  const pid = await parent();
+  const p = await build(slug);
+  const existing = (await api('pages?slug=' + slug + '&parent=' + pid + '&status=publish,private,draft,pending&context=edit'))[0];
+  const body = {
+    title: p.title.split(' | ')[0], slug, parent: pid, content: p.content, featured_media: p.og || 0,
+    meta: { jetpack_seo_html_title: p.title, advanced_seo_description: p.desc, jetpack_seo_noindex: true },
+  };
+  if (!existing) body.status = 'draft';
+  const saved = await api('pages' + (existing ? '/' + existing.id : ''), { method: 'POST', body: JSON.stringify(body) });
+  return { id: saved.id, status: saved.status, link: saved.link, bytes: p.content.length };
+}
+window.__lp2wp = { run, build, media };
+})();

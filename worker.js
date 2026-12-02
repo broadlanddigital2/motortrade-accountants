@@ -110,12 +110,18 @@ async function proxy(request, url, origin) {
   });
 }
 
+const STAGING = "https://themotortradeaccountantscouk.wpcomstaging.com";
+// The location page image kits, and the built PPC pages with their styles and images, are read from the staging
+// site's admin (image uploads, and copying the landing pages into WordPress), so they allow that origin.
+const STAGING_READ = ["/image-kits/", "/lp/", "/_next/", "/assets/"];
+
 function withHeaders(res, url) {
+  const cors = STAGING_READ.some((p) => url.pathname.startsWith(p));
   // PPC pages are never indexed, on any domain; the rest of the site only on the live domain.
-  if (!url.hostname.endsWith(".workers.dev") && !url.pathname.startsWith("/lp/")) return res;
+  const robots = url.hostname.endsWith(".workers.dev") || url.pathname.startsWith("/lp/");
+  if (!cors && !robots) return res;
   const out = new Response(res.body, res);
-  out.headers.set("X-Robots-Tag", "noindex, nofollow");
-  // Location page image kits are uploaded into WordPress from the staging site's admin, which reads them cross-origin.
-  if (url.pathname.startsWith("/image-kits/")) out.headers.set("Access-Control-Allow-Origin", "https://themotortradeaccountantscouk.wpcomstaging.com");
+  if (robots) out.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (cors) out.headers.set("Access-Control-Allow-Origin", STAGING);
   return out;
 }
