@@ -42,6 +42,16 @@
     b.addEventListener('input',function(){if(b.classList.contains('lf-bad'))mark(k)});
     b.addEventListener('change',function(){b.dataset.touched='1';if(k==='type'||k==='turnover')mark(k)});
   });
+  // Thank-you state: same size as the form, centred, and the card heading becomes "Discovery Call Submission".
+  function showDone(first){
+    var h=f.offsetHeight,card=f.parentNode,h2=card.querySelector('h2');
+    if(h2)h2.textContent='Discovery Call Submission';
+    [].forEach.call(card.children,function(c){if(c!==f&&c!==h2&&c.tagName==='P'&&!c.querySelector('a'))c.style.display='none'});
+    var done=document.createElement('div');done.className='mta-lead-done';done.setAttribute('role','status');done.tabIndex=-1;done.style.minHeight=h+'px';
+    done.innerHTML='<div class="lf-tick" aria-hidden="true"></div><p class="lf-msg"><strong>Thanks, '+esc(first)+'</strong> for your enquiry, we will be in touch within 1 working day to arrange your discovery call.</p><p class="lf-sooner">Need us sooner? Call <a href="tel:01603904131">01603 904131</a></p>';
+    f.replaceWith(done);done.focus({preventScroll:true});(h2||done).scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  if(location.hash==='#lf-done-preview')setTimeout(function(){showDone('Chris')},300);
   var q=new URLSearchParams(location.search),track=['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
   f.addEventListener('submit',function(e){
     e.preventDefault();
@@ -63,9 +73,7 @@
     fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form_key:KEY,subject:'Discovery call request'+(city?': '+city:''),details:lines.join('\n'),email:val('email').toLowerCase(),name:val('first')+' '+val('last'),page_url:page.toString()})})
     .then(function(r){if(!r.ok)throw new Error(r.status);
       (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form:'location_discovery_call',city:city});
-      var done=document.createElement('div');done.className='mta-lead-done';done.setAttribute('role','status');done.tabIndex=-1;
-      done.innerHTML='<div class="lf-tick" aria-hidden="true"></div><h3>Thanks, '+esc(val('first'))+'.</h3><p>Your request is with us. One of the team will call you within 24 hours to arrange your discovery call.</p>';
-      f.replaceWith(done);done.focus({preventScroll:true});done.scrollIntoView({behavior:'smooth',block:'center'});
+      showDone(val('first'));
     }).catch(function(){btn.disabled=false;btn.textContent='Request a discovery call';sum.textContent='We couldn’t send your request just now. Please try again, or call 01603 904131.';sum.classList.add('on');sum.focus()});
   });
 })();
