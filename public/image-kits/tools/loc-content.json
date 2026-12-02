@@ -1,0 +1,402 @@
+{
+ "plymouth": {
+  "name": "Plymouth",
+  "towns": [
+   "Saltash",
+   "Plympton",
+   "Ivybridge",
+   "Tavistock",
+   "Torpoint",
+   "Kingsbridge",
+   "Liskeard",
+   "Totnes"
+  ],
+  "where": "Plymouth sits at the end of the A38 Devon Expressway, with the Tamar Bridge carrying traffic over to Saltash and east Cornwall. Much of the city's motor trade is spread along the A38 corridor and around Marsh Mills, Estover and the industrial estates at Plympton and Langage, where dealers, body shops and MOT centres sit close to the main roads. Customers travel in from a wide rural area across the South Hams, Dartmoor and the Cornish border, so many garages rely on repeat servicing from people who drive long distances every week. Devonport Dockyard and the naval base are big local employers, which brings a steady base of commuters who need reliable cars. Being some distance from the big auction sites means stock often has to be bought and moved from further up the country, so transport and preparation costs matter more here than in many cities.",
+  "q5": "What should a Plymouth motor trade business look at first?",
+  "a5": "Start with the real cost of each car you buy from outside the area. Transport, preparation and time off the forecourt can quietly take a large slice of your margin, so we track them per vehicle. We also look at how seasonal demand across Devon and Cornwall affects your cash flow, and plan VAT and tax payments around your quieter months."
+ },
+ "bristol": {
+  "name": "Bristol",
+  "towns": [
+   "Bath",
+   "Weston-super-Mare",
+   "Portishead",
+   "Clevedon",
+   "Keynsham",
+   "Yate",
+   "Thornbury",
+   "Clifton"
+  ],
+  "where": "Bristol's motor trade is shaped by the M4 and M5, which meet just north of the city, and by the M32 running into the centre. Many dealers and franchised sites cluster around Cribbs Causeway, Filton and the Avon Ring Road, while independent garages, body shops and MOT centres fill the industrial estates at Avonmouth, St Philips, Brislington and Fishponds. The city's Class D Clean Air Zone covers the centre, so older diesel stock and customer cars that don't meet the standards are a real consideration for anyone trading near it. Bath, a short drive away, runs its own zone too. Aerospace and engineering employers around Filton and Patchway support a large commuter market, and the wider area takes in South Gloucestershire, North Somerset and the Bath and North East Somerset villages, giving a mix of urban and rural customers.",
+  "q5": "What should a Bristol motor trade business look at first?",
+  "a5": "Look at how the Clean Air Zone is changing the cars you buy and how fast they sell. We can track stock turn and margin by fuel type and age, so you can see which vehicles are tying up cash. If you operate near Bath as well, we can also check how both zones affect your customer base and pricing."
+ },
+ "sunderland": {
+  "name": "Sunderland",
+  "towns": [
+   "Washington",
+   "Houghton-le-Spring",
+   "Seaham",
+   "Hetton-le-Hole",
+   "South Shields",
+   "Durham",
+   "Chester-le-Street",
+   "Peterlee"
+  ],
+  "where": "Sunderland is home to Nissan's plant at Washington, the UK's largest car factory, which builds models including the Qashqai, Juke and Leaf. Around it sits a network of component suppliers, logistics firms and service businesses, and many people across the city work in or around the car industry. The A19 and A1(M) give quick access north to Tyneside and south towards Durham and Teesside, and much of the local motor trade sits on estates near these roads, at Pallion, Hylton Riverside, Southwick and Washington. Independent garages and MOT centres serve a loyal local customer base, while used car dealers compete with franchised sites along the main routes. With electric models built on the doorstep, interest in EV servicing and battery work is growing, and garages are starting to plan for the tools and training it needs.",
+  "q5": "What should a Sunderland motor trade business look at first?",
+  "a5": "Look at how well your pricing and labour rates cover the cost of skilled technicians, who are in high demand locally. We can measure the profit on each type of job and show where your rates need to move. If you plan to take on more electric vehicle work, we can also help you budget for equipment and training."
+ },
+ "sheffield": {
+  "name": "Sheffield",
+  "towns": [
+   "Rotherham",
+   "Barnsley",
+   "Chesterfield",
+   "Doncaster",
+   "Stocksbridge",
+   "Dronfield",
+   "Penistone",
+   "Worksop"
+  ],
+  "where": "Sheffield's motor trade runs along the M1, which skirts the city to the east, and the Sheffield Parkway linking the motorway to the centre. Many dealers and repair businesses sit in the Lower Don Valley, around Attercliffe, Meadowhall and Tinsley, while independent garages and body shops are spread through the city's suburbs. The Advanced Manufacturing Park on the Rotherham border reflects the area's engineering heritage and brings in skilled employers and commuters. The city's Class C Clean Air Zone charges older vans, taxis, buses and lorries but not private cars, which matters for garages with light commercial or trade customers. The wider area takes in Rotherham, Barnsley and north Derbyshire, so customers often come from towns across South Yorkshire, and repair and servicing work stays steady through the year.",
+  "q5": "What should a Sheffield motor trade business look at first?",
+  "a5": "Start with the profit you make on workshop hours. Many Sheffield businesses are busy but don't know which jobs pay best once parts, labour and overheads are counted. We break this down by job type and customer, and look at whether your van and trade customers are affected by the Clean Air Zone charges."
+ },
+ "newcastle-upon-tyne": {
+  "name": "Newcastle upon Tyne",
+  "towns": [
+   "Gateshead",
+   "North Shields",
+   "South Shields",
+   "Wallsend",
+   "Whitley Bay",
+   "Cramlington",
+   "Hexham",
+   "Ponteland"
+  ],
+  "where": "Newcastle's motor trade is spread along the A1 Western Bypass and the A19, which ring the city and cross the Tyne at the Tyne Tunnel. Dealers and car supermarkets cluster around the Team Valley Trading Estate in Gateshead and near the Metrocentre, while independent garages and body shops fill the industrial estates at Benton, Byker, Walker and the Silverlink in North Tyneside. Nissan's Washington plant is a short drive away, and the supply chain around it employs many people in the region. The Tyneside Clean Air Zone in the city centre charges older vans, taxis, buses and lorries but not private cars. Customers come from across Tyneside and Northumberland, including rural areas where people depend on their vans and 4x4s, which keeps demand strong for servicing, MOTs and commercial vehicle work.",
+  "q5": "What should a Newcastle motor trade business look at first?",
+  "a5": "Look at your van and commercial stock. Vans can tie up a lot of cash, and the Clean Air Zone affects which ones local trade customers want. We track profit and stock turn by vehicle type so you can see which stock earns its keep, and plan your VAT and cash flow around it."
+ },
+ "manchester": {
+  "name": "Manchester",
+  "towns": [
+   "Salford",
+   "Stockport",
+   "Trafford",
+   "Oldham",
+   "Bolton",
+   "Bury",
+   "Rochdale",
+   "Wigan"
+  ],
+  "where": "Greater Manchester is one of the UK's biggest car markets, served by the M60 ring road and the M62, M56, M61 and M602. Large dealer groups and franchised sites line the main routes at Trafford Park, Stretford, Cheetham Hill and around the ring road, while thousands of independent garages, body shops and MOT centres are spread across the ten boroughs. Competition is intense, both on price and online, with many buyers comparing cars from across the North West before they travel. Manchester Airport and the business districts in the city centre and Salford Quays drive strong commuter and company car demand. Plans for a charging Clean Air Zone were replaced with a non-charging approach, so most local customers aren't paying daily charges, but older commercial vehicles still face pressure to upgrade.",
+  "q5": "What should a Manchester motor trade business look at first?",
+  "a5": "Look at what each sale really costs you to win. With so much competition online, advertising, finance commissions and preparation can eat into margin without anyone noticing. We track the profit on each car after those costs, so you can see which stock and which sales channels are worth your money."
+ },
+ "liverpool": {
+  "name": "Liverpool",
+  "towns": [
+   "Birkenhead",
+   "Wallasey",
+   "St Helens",
+   "Knowsley",
+   "Bootle",
+   "Southport",
+   "Widnes",
+   "Ellesmere Port"
+  ],
+  "where": "Car making still matters in Liverpool. Jaguar Land Rover builds cars at Halewood, and Stellantis makes electric vans at Ellesmere Port across the Mersey, so many local people work in or around the industry. The M62, M57 and M58 bring customers in from across Merseyside, while the Mersey tunnels link the city with Birkenhead and the Wirral. Dealers and used car sites line Edge Lane, Queens Drive and the routes out towards Aintree, Speke and Knowsley, and independent garages and body shops fill the industrial estates at Speke, Knowsley Business Park and Bootle. Liverpool hasn't introduced a charging Clean Air Zone, so customers aren't paying daily charges to drive in. Repair and servicing work forms the backbone of many local businesses, which makes cash flow and parts costs especially important.",
+  "q5": "What should a Liverpool motor trade business look at first?",
+  "a5": "Start with cash flow in the workshop. Repair-led businesses often pay for parts and wages weeks before customers or insurers pay them. We look at how quickly you get paid, how much stock and work in progress you carry, and set up a simple forecast so you can see pinch points coming."
+ },
+ "bradford": {
+  "name": "Bradford",
+  "towns": [
+   "Shipley",
+   "Keighley",
+   "Bingley",
+   "Halifax",
+   "Huddersfield",
+   "Ilkley",
+   "Pudsey",
+   "Brighouse"
+  ],
+  "where": "Bradford's motor trade sits along the M606 and the A650 and A6177 ring roads, with quick access to the M62 and Leeds. Dealers and used car sites cluster along Leeds Road, Canal Road and Thornton Road, while independent garages, body shops and MOT centres are spread through the city's industrial areas at Bowling, Laisterdyke and Dudley Hill. The city has one of the largest taxi and private hire trades in the country, which creates steady demand for servicing, repairs, MOTs and vehicle sales to drivers. Bradford's Class C+ Clean Air Zone charges older taxis, vans, buses and lorries but not private cars, so many trade customers have been upgrading their vehicles. The wider area takes in Shipley, Keighley and the Aire Valley, where customers rely on their cars to get around.",
+  "q5": "What should a Bradford motor trade business look at first?",
+  "a5": "Look at how much of your work comes from taxi, private hire and van customers, and how the Clean Air Zone is changing what they need. We can track profit by customer type, so you can see whether specialising pays, and plan for the cost of stocking compliant vehicles."
+ },
+ "wolverhampton": {
+  "name": "Wolverhampton",
+  "towns": [
+   "Dudley",
+   "Walsall",
+   "Bilston",
+   "Wednesfield",
+   "Willenhall",
+   "Codsall",
+   "Telford",
+   "Cannock"
+  ],
+  "where": "Wolverhampton sits at the western edge of the Black Country, with the M6 and M54 close by and the A449 and A41 running through the city. Jaguar Land Rover's engine and battery assembly centre at i54, just north of the city, is a major local employer and part of a wider automotive and engineering supply chain across the West Midlands. Dealers and used car sites line the ring road and routes out towards Bilston, Wednesfield and Penn, while independent garages, body shops and MOT centres fill industrial estates across the Black Country. Wolverhampton doesn't have a charging Clean Air Zone, but Birmingham's zone is close enough to affect customers who drive into the city. The market is competitive and value-conscious, so many small workshops depend on loyal local customers and repeat servicing.",
+  "q5": "What should a Wolverhampton motor trade business look at first?",
+  "a5": "Start with your labour rate and how much time you actually sell. Small workshops often lose profit through unbilled hours and parts priced too low. We compare the hours your technicians work with the hours you charge for, and show what a small change in rates or efficiency would mean for profit."
+ },
+ "stoke-on-trent": {
+  "name": "Stoke-on-Trent",
+  "towns": [
+   "Newcastle-under-Lyme",
+   "Hanley",
+   "Burslem",
+   "Longton",
+   "Kidsgrove",
+   "Leek",
+   "Stone",
+   "Crewe"
+  ],
+  "where": "Stoke-on-Trent is made up of six towns, Hanley, Burslem, Tunstall, Stoke, Fenton and Longton, linked by the A500 and close to junctions 15 and 16 of the M6. Dealers and used car sites line the A500 and the A50 towards Longton and Meir, while independent garages, body shops and MOT centres are spread through industrial estates in each of the towns. Bentley builds cars at Crewe, a short drive up the M6, and the wider area has a long manufacturing tradition. Customers tend to be value-conscious and keep their cars longer, so servicing, repairs and MOT work on older vehicles make up a large part of many businesses' income. Stoke doesn't have a charging Clean Air Zone, though the council has worked on air quality measures on some routes.",
+  "q5": "What should a Stoke-on-Trent motor trade business look at first?",
+  "a5": "Look at the margin on older-vehicle work. Jobs on high-mileage cars can take longer than quoted and use more parts, so profit is easily lost. We measure the real profit on these jobs and help you set prices, and plan VAT and cash flow so busy months carry you through quieter ones."
+ },
+ "nottingham": {
+  "name": "Nottingham",
+  "towns": [
+   "Beeston",
+   "West Bridgford",
+   "Arnold",
+   "Hucknall",
+   "Long Eaton",
+   "Mansfield",
+   "Carlton",
+   "Ilkeston"
+  ],
+  "where": "Nottingham is the only UK city with a Workplace Parking Levy, charging larger employers for staff parking spaces, which affects some motor trade businesses with big sites. The M1 runs to the west of the city, with the A52, A60 and A610 bringing customers in from across the county, and Toyota's car plant at Burnaston is a short drive away in Derbyshire. Dealers and used car sites cluster around the ring road, Lenton Lane, Daleside Road and Netherfield, while independent garages, body shops and MOT centres fill estates at Bulwell, Basford and Colwick. Nottingham doesn't have a charging Clean Air Zone. The city's large student population and growing residential areas create steady demand for affordable used cars, servicing and MOTs.",
+  "q5": "What should a Nottingham motor trade business look at first?",
+  "a5": "Check whether the Workplace Parking Levy applies to your site, and if so how it is budgeted. We then look at stock turn and margin, because affordable used cars sell quickly here but can carry thin margins. Seeing profit by price band helps you decide where to focus your stock money."
+ },
+ "leicester": {
+  "name": "Leicester",
+  "towns": [
+   "Wigston",
+   "Oadby",
+   "Loughborough",
+   "Hinckley",
+   "Market Harborough",
+   "Melton Mowbray",
+   "Coalville",
+   "Blaby"
+  ],
+  "where": "Leicester is served by the M1 and M69, which meet just south of the city, and by the A46 western bypass and the A6 and A47 radial roads. Dealers and used car sites line the ring road and routes out towards Braunstone, Thurmaston and Wigston, while independent garages, body shops and MOT centres fill industrial areas such as Beaumont Leys and Troon Way. The city has a strong independent trade, with many family-run businesses that have served the same customers for years. MIRA's proving ground near Hinckley and the automotive engineering firms around it add to the local motor industry. Leicester doesn't have a charging Clean Air Zone or a workplace parking levy, so customers can drive in without daily charges, and the county's market towns add a large rural customer base.",
+  "q5": "What should a Leicester motor trade business look at first?",
+  "a5": "If you run a family business, start with succession. Who takes over, how the business is valued and how tax applies all take time to plan. We can also review how profit is shared and drawn from the business today, so the next generation inherits a business in good order."
+ },
+ "derby": {
+  "name": "Derby",
+  "towns": [
+   "Burton upon Trent",
+   "Ilkeston",
+   "Belper",
+   "Ripley",
+   "Swadlincote",
+   "Long Eaton",
+   "Mickleover",
+   "Ashbourne"
+  ],
+  "where": "Toyota builds cars at Burnaston, just outside Derby, and Rolls-Royce's aerospace business is one of the city's biggest employers, so engineering runs deep in the local economy. The A38, A50 and A52 cross the city, with the M1 a few miles east, giving customers quick routes in from across Derbyshire and Staffordshire. Dealers and used car sites line the ring road and the routes out to Pride Park, Sinfin and Kingsway, while independent garages, body shops and MOT centres fill the estates at Ascot Drive, Osmaston and Chaddesden. Derby doesn't have a charging Clean Air Zone. The skilled local workforce is an advantage, but it also means motor trade businesses compete with big employers for technicians, so apprenticeships and training matter.",
+  "q5": "What should a Derby motor trade business look at first?",
+  "a5": "Look at how you recruit and train technicians. Apprenticeship funding, training costs and pay all affect profit, and big local employers compete for the same people. We can help you budget for apprentices, check which costs qualify for support, and see what your team really costs per hour sold."
+ },
+ "coventry": {
+  "name": "Coventry",
+  "towns": [
+   "Nuneaton",
+   "Kenilworth",
+   "Warwick",
+   "Leamington Spa",
+   "Bedworth",
+   "Rugby",
+   "Solihull",
+   "Meriden"
+  ],
+  "where": "Coventry has been a motor city for more than a century. Jaguar Land Rover's headquarters and engineering centre are at Whitley, the London Electric Vehicle Company builds black cabs at Ansty Park, and the University of Warwick's WMG centre works on automotive research. The A45, A46 and A444 cross the city, with the M6 and M69 just to the north, and many dealers and repair businesses sit along the ring road and the routes out to Binley, Foleshill and Tile Hill. Independent garages, body shops and MOT centres are spread through industrial estates at Bayton Road, Torrington Avenue and Walsgrave. Coventry doesn't have a charging Clean Air Zone. Competition for skilled technicians is strong, because the engineering employers nearby pay well.",
+  "q5": "What should a Coventry motor trade business look at first?",
+  "a5": "Start with technician pay against the rates you charge. With big engineering employers nearby, keeping skilled staff costs more, so your labour rate and efficiency need to keep pace. We show what each technician costs per hour sold and how pricing changes would protect your margin."
+ },
+ "birmingham": {
+  "name": "Birmingham",
+  "towns": [
+   "Solihull",
+   "Sutton Coldfield",
+   "West Bromwich",
+   "Smethwick",
+   "Erdington",
+   "Halesowen",
+   "Walsall",
+   "Dudley"
+  ],
+  "where": "Birmingham sits at the heart of UK car making. Jaguar Land Rover builds cars at Solihull, and Castle Bromwich and Longbridge have long histories in the industry. The M6, M5, M42 and the A38(M) Aston Expressway carry customers in from across the West Midlands, and the Class D Clean Air Zone inside the A4540 Middleway charges older cars, vans and lorries that don't meet the standards. Dealers and franchised sites line the Bristol Road, Coventry Road and the routes out to Tyseley, Aston and Perry Barr, while thousands of independent garages, body shops and MOT centres fill industrial areas such as Digbeth, Hay Mills and Erdington. Big dealer groups compete hard here, so independents often win by specialising, offering better service or focusing on particular makes.",
+  "q5": "What should a Birmingham motor trade business look at first?",
+  "a5": "Look at where you can compete with the big groups. We track margin by make, age and price band, so you can see where you earn most and where you're competing only on price. We also check how the Clean Air Zone affects your stock and the customers who drive into the city."
+ },
+ "southampton": {
+  "name": "Southampton",
+  "towns": [
+   "Eastleigh",
+   "Totton",
+   "Hedge End",
+   "Romsey",
+   "Chandler's Ford",
+   "Fareham",
+   "Winchester",
+   "Lymington"
+  ],
+  "where": "Southampton is one of the UK's busiest ports for vehicles, with hundreds of thousands of new cars shipped through its docks each year. The M3 and M27 meet north of the city, and the A33, A35 and A36 bring in customers from across Hampshire and the New Forest. Dealers and used car sites cluster along the A33 at Millbrook, the West Quay area and Portswood, and around Hedge End and Eastleigh, while independent garages, body shops and MOT centres fill estates at Millbrook, Nursling and Chandler's Ford. The city has a non-charging Clean Air Zone, so customers don't pay daily charges, but older vehicles still face pressure to improve. Ferry links to the Isle of Wight and the region's yacht and marine businesses add to a busy local economy.",
+  "q5": "What should a Southampton motor trade business look at first?",
+  "a5": "If you buy or sell imported vehicles, start with the VAT and customs treatment, because getting it wrong can be expensive. We can review how imports are recorded and priced. We also look at stock turn and margin, so you can see which vehicles earn their place on the forecourt."
+ },
+ "reading": {
+  "name": "Reading",
+  "towns": [
+   "Wokingham",
+   "Bracknell",
+   "Newbury",
+   "Henley-on-Thames",
+   "Theale",
+   "Twyford",
+   "Maidenhead",
+   "Basingstoke"
+  ],
+  "where": "Reading sits on the M4 between London and the west, with junctions 10, 11 and 12 serving the town and the A33 and A329(M) linking it with Basingstoke and Bracknell. The Thames Valley is home to many large technology and business headquarters, so the local market has plenty of company cars, newer vehicles and higher-value models. Dealers and franchised sites line the A33 relief road, Oxford Road and the routes out towards Theale and Winnersh, while independent garages, body shops and MOT centres fill estates at Portman Road, Richfield Avenue and Green Park. Reading doesn't have a charging Clean Air Zone. With newer cars come more advanced electronics, so diagnostic equipment and technician training are a bigger investment for workshops here.",
+  "q5": "What should a Reading motor trade business look at first?",
+  "a5": "Look at the equipment and training your workshop needs for newer vehicles, and how you pay for it. Diagnostic kit, calibration tools and EV equipment can qualify for capital allowances. We help you plan purchases, claim the right relief and check that your labour rates cover the investment."
+ },
+ "portsmouth": {
+  "name": "Portsmouth",
+  "towns": [
+   "Southsea",
+   "Havant",
+   "Fareham",
+   "Gosport",
+   "Waterlooville",
+   "Cosham",
+   "Hayling Island",
+   "Petersfield"
+  ],
+  "where": "Portsmouth is built mostly on Portsea Island, linked to the mainland by the M275, A3(M) and A2030, with the M27 and A27 running along the coast. Space is tight, so many motor trade businesses work from small sites in Fratton, North End and Copnor, while larger dealers and repair centres sit on the mainland around Cosham, Hilsea, Havant and Fareham. The Royal Navy's base and the dockyard are major employers, and the city's busy ferry port adds to traffic. Portsmouth's Class B Clean Air Zone charges older taxis, buses, coaches and lorries but not private cars or vans. High property costs and limited room to grow mean that many businesses think carefully about premises, parking and how much stock they can hold.",
+  "q5": "What should a Portsmouth motor trade business look at first?",
+  "a5": "Start with your premises costs. Rent, rates and limited space can hold back profit, so it's worth knowing what each square metre earns. If you're thinking of moving or expanding to the mainland, we can model the costs and cash flow first, so you can decide with the numbers in front of you."
+ },
+ "oxford": {
+  "name": "Oxford",
+  "towns": [
+   "Abingdon",
+   "Kidlington",
+   "Witney",
+   "Bicester",
+   "Didcot",
+   "Wantage",
+   "Thame",
+   "Banbury"
+  ],
+  "where": "Oxford is home to the BMW Group's Mini plant at Cowley, one of the UK's best-known car factories. The A34, A40 and A420 meet at the city's ring road, with the M40 running to the east, and much of the motor trade sits along the ring road and in business parks at Cowley, Botley, Kidlington and Abingdon. Bicester Motion and the wider Motorsport Valley add specialist and classic car businesses to the area. Oxford's traffic filters and its Zero Emission Zone in the city centre change how and when vehicles can travel, which affects customers, collections and deliveries. Recruitment is a real challenge, because high living costs and competition from science, university and engineering employers make technicians harder to find and keep.",
+  "q5": "What should an Oxford motor trade business look at first?",
+  "a5": "Look at your team costs and how you keep good technicians. High living costs push up wages, so labour rates and efficiency need to keep pace. We show what each technician costs per hour sold and how pricing, benefits and training could help you hold on to staff without losing margin."
+ },
+ "milton-keynes": {
+  "name": "Milton Keynes",
+  "towns": [
+   "Bletchley",
+   "Newport Pagnell",
+   "Wolverton",
+   "Olney",
+   "Stony Stratford",
+   "Buckingham",
+   "Leighton Buzzard",
+   "Northampton"
+  ],
+  "where": "Milton Keynes is head office country for the car industry. Volkswagen Group UK and Mercedes-Benz UK are based here, Red Bull's Formula 1 team is on the edge of the city, and Aston Martin has long roots in Newport Pagnell. The city's grid roads and the M1, at junctions 13 to 15, make it easy to drive in from across Buckinghamshire, Bedfordshire and Northamptonshire. Dealers and franchised sites cluster around Bletchley, Kingston, Wolverton Mill and the Stadium MK area, while independent garages, body shops and MOT centres fill estates such as Kiln Farm, Tongwell and Fenny Stratford. Milton Keynes doesn't have a charging Clean Air Zone. Its growing population and many fleet and logistics businesses create steady demand for vehicle sales, servicing and trade work.",
+  "q5": "What should a Milton Keynes motor trade business look at first?",
+  "a5": "Look at your fleet and trade work. Fleet and logistics customers can bring steady volume, but contracts with long payment terms and tight rates can squeeze cash flow. We check the profit and payment terms on each trade account, so you can see which ones are worth growing."
+ },
+ "brighton-and-hove": {
+  "name": "Brighton and Hove",
+  "towns": [
+   "Hove",
+   "Shoreham-by-Sea",
+   "Lewes",
+   "Burgess Hill",
+   "Worthing",
+   "Newhaven",
+   "Haywards Heath",
+   "Peacehaven"
+  ],
+  "where": "Brighton and Hove sits between the South Downs and the sea, served by the A23 from London and the A27 running along the coast. Space is tight, so many motor trade businesses work from small sites in Hove, Portslade and the Lewes Road and Preston areas, while larger dealers and repair centres sit along the A27 at Shoreham, Lancing and towards Lewes. Property costs are high and parking is limited, which shapes how much stock businesses can hold and how they handle customer cars. Brighton doesn't have a charging Clean Air Zone, but the city has a strong interest in electric and hybrid vehicles. Busy summers bring visitors and extra traffic, while the area's commuters and residents rely on their cars for trips along the coast and up to London.",
+  "q5": "What should a Brighton and Hove motor trade business look at first?",
+  "a5": "Start with how much profit each part of a small site earns. With high property costs, every bay and parking space needs to pay its way. We look at profit by area of the business, from the workshop to sales, and help you decide where to focus space and money."
+ },
+ "london": {
+  "name": "London",
+  "towns": [
+   "Croydon",
+   "Romford",
+   "Wembley",
+   "Ealing",
+   "Enfield",
+   "Bromley",
+   "Kingston upon Thames",
+   "Stratford"
+  ],
+  "where": "London's motor trade is shaped by its charges. The Ultra Low Emission Zone covers all 32 boroughs, and the Congestion Charge applies in the centre, now including electric cars. Dealers and used car sites cluster along the North and South Circular roads, the A13, A40 and A2, and in areas such as Park Royal, Wembley, Croydon and Romford, while independent garages, body shops and MOT centres fill railway arches and industrial estates across every borough. Ford's Dagenham site and many logistics hubs are on the eastern side of the city. Rent, business rates and staff costs are higher than anywhere else in the UK, and parking is tight, so many businesses run small sites with high turnover and depend on quick, accurate pricing.",
+  "q5": "What should a London motor trade business look at first?",
+  "a5": "Start with your overheads per car sold and per hour sold. With high rent, rates and wages, small changes in efficiency make a big difference. We also check how ULEZ and the Congestion Charge affect your stock and costs, so you can price with the full picture."
+ },
+ "norwich": {
+  "name": "Norwich",
+  "towns": [
+   "Great Yarmouth",
+   "King's Lynn",
+   "Thetford",
+   "Wymondham",
+   "Dereham",
+   "Cromer",
+   "North Walsham",
+   "Diss"
+  ],
+  "where": "Norwich is surrounded by a large rural county, so much of Norfolk's motor trade depends on customers who drive long distances every week. The A11 links the city with Cambridge and London, the A47 runs east to Great Yarmouth and west to King's Lynn, and the Broadland Northway forms a northern ring road around the city. Dealers and used car sites cluster around the ring road, Sweet Briar Road, Hall Road and the retail parks at Longwater and Sprowston, while independent garages, body shops and MOT centres are spread across industrial estates at Hellesdon, Thorpe St Andrew and Bowthorpe. Lotus builds sports cars at Hethel, just south-west of the city. Seasonal trade on the coast and the Broads means demand rises and falls through the year, which makes cash flow planning important.",
+  "q5": "Which parts of Norfolk do you cover?",
+  "a5": "We work with motor trade businesses in Norwich and across Norfolk, from Great Yarmouth and Cromer on the coast to King's Lynn, Thetford, Dereham and Diss. Everything runs online, with video calls, cloud accounting and regular phone and email contact, so where you're based in the county makes no difference to the support you get."
+ },
+ "leeds": {
+  "name": "Leeds",
+  "towns": [
+   "Bradford",
+   "Wakefield",
+   "Harrogate",
+   "Morley",
+   "Pudsey",
+   "Horsforth",
+   "Garforth",
+   "Dewsbury"
+  ],
+  "where": "Leeds is one of the biggest and most competitive car markets in the North, served by the M1, M62 and M621 and the city's inner and outer ring roads. Dealers and franchised sites line Kirkstall Road, the A64 York Road, the A61 towards Harrogate and the Thorpe Park area, while independent garages, body shops and MOT centres fill industrial estates at Holbeck, Hunslet, Stourton and Cross Green. Some of the region's largest dealer groups are based in West Yorkshire, so independents often compete by specialising or offering better service. Leeds doesn't have a charging Clean Air Zone. The city's growing financial and professional sector supports strong demand for newer cars, while the wider area takes in Wakefield, Harrogate and the towns along the M62.",
+  "q5": "What should a Leeds motor trade business look at first?",
+  "a5": "If you're thinking about a second site, start with the numbers for the one you have. We check that your current site is profitable and your cash flow can support growth, then model the costs and timing of opening another, so you can expand without stretching the business too far."
+ },
+ "cambridge": {
+  "name": "Cambridge",
+  "towns": [
+   "Ely",
+   "Huntingdon",
+   "St Neots",
+   "Newmarket",
+   "Saffron Walden",
+   "St Ives",
+   "Royston",
+   "Haverhill"
+  ],
+  "where": "Cambridge is ringed by the A14, M11 and A11, which bring customers in from across Cambridgeshire, Suffolk, Essex and Hertfordshire. The city's science parks, biotech campuses and university employ tens of thousands of people, which supports strong demand for newer cars, hybrids and electric vehicles. Dealers and franchised sites cluster along Newmarket Road, Coldhams Lane and the routes out towards Milton and Histon, while independent garages, body shops and MOT centres fill industrial estates at Cambridge Road in Milton, Cowley Road and Swavesey. Rising property values and wages mean costs are higher than in much of the region, and many businesses have moved to sites outside the city. Cambridge doesn't have a charging Clean Air Zone or congestion charge, though traffic and parking remain tight in the centre.",
+  "q5": "What should a Cambridge motor trade business look at first?",
+  "a5": "Look at your costs against what local customers will pay. Higher rent and wages need to be reflected in your labour rates and margins. We show where your costs sit compared with your pricing, and help you plan investment in EV and hybrid work, including the capital allowances available."
+ }
+}
