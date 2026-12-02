@@ -147,6 +147,17 @@ function pageScript(cfg) {
     });
   }
 
+  // Mobile swipe rows: dots show the card in view and jump to a card when tapped.
+  $$('.mta-lp .swipe-dots').forEach(dots => {
+    const row = dots.previousElementSibling, btns = $$('button', dots);
+    if (!row) return;
+    const step = () => row.children[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 0);
+    const mark = () => { const a = Math.min(btns.length - 1, Math.round(row.scrollLeft / step())); btns.forEach((b, i) => i === a ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+    row.addEventListener('scroll', mark, { passive: true });
+    btns.forEach((b, i) => b.addEventListener('click', () => row.scrollTo({ left: row.children[i].offsetLeft - row.children[0].offsetLeft, behavior: 'smooth' })));
+    mark();
+  });
+
   // Mobile bar hides while a form is on screen.
   const bar = document.querySelector('.mta-lp .mobile-bar');
   if (bar && 'IntersectionObserver' in window) {
