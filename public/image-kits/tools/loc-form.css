@@ -32,14 +32,14 @@
 @keyframes lfspin{to{transform:rotate(360deg)}}
 .mta-lead .lf-note{font-size:12px;color:#6b746e;text-align:center;margin:10px 0 0}
 .mta-lead .lf-hp{position:absolute!important;left:-9999px!important;height:0;overflow:hidden}
-.mta-lead-done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;margin-top:14px;padding:32px 22px;background:#F6F8F4;border:1px solid #dbe4d4;border-radius:12px;animation:lfin .45s ease both}
+.mta-lead-done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;margin:14px 14px 0;padding:32px 22px;background:#F6F8F4;border:1px solid #dbe4d4;border-radius:12px;animation:lfin .45s ease both}
 .mta-lead-done .lf-tick{width:64px;height:64px;margin:0 0 22px;border-radius:50%;background:#8DC63F;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(141,198,63,.18)}
 .mta-lead-done .lf-tick:after{content:"";width:24px;height:12px;border-left:4px solid #153923;border-bottom:4px solid #153923;transform:rotate(-45deg) translate(2px,-3px)}
-.mta-lead-done .lf-msg{font-size:18px;line-height:1.55;color:#272525;margin:0 auto;max-width:300px}
-.mta-lead-done .lf-msg strong{display:block;font-size:24px;line-height:1.25;color:#153923;margin-bottom:6px}
+.mta-lead-done .lf-msg{font-size:19px;line-height:1.55;color:#272525;margin:0 auto;max-width:290px}
+.mta-lead-done .lf-msg strong{color:#153923;font-weight:800}
 .mta-lead-done .lf-sooner{font-size:14px;color:#56615C;margin:22px 0 0;padding-top:18px;border-top:1px solid #dbe4d4;width:100%;max-width:300px}
 .mta-lead-done .lf-sooner a{color:#153923;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .mta-lead-done:focus{outline:0}
 @keyframes lfin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:400px){.mta-lead .lf-chips.lf-3{grid-template-columns:1fr 1fr}.mta-lead .lf-chips.lf-t3{grid-template-columns:1fr 1fr 1fr}.mta-lead .lf-chips.lf-t3 .lf-chip span{font-size:13px;padding:6px 2px;white-space:nowrap}}
-@media(min-width:782px){.mta-lead{padding:0 8px}}
+@media(min-width:782px){.mta-lead{padding:0 8px}.mta-lead-done{margin:14px 8px 0}}
