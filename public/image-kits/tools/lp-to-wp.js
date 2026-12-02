@@ -196,8 +196,8 @@ async function build(slug) {
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(css.replace(/@import url\([^)]+\);?/g, ''));
   const scoped = scopeRules(sheet.cssRules, pageClass, mapUrl)
-    + '.mta-lp{width:100vw;max-width:100vw!important;margin:0 0 0 calc(50% - 50vw)!important;position:relative}'
-    + 'body:has(.mta-lp){overflow-x:clip}.mta-lp .mobile-bar.hidden{display:none!important}.mta-lp .form-message{margin-top:12px;font-weight:600}';
+    + '.mta-lp{margin-top:0!important;margin-bottom:0!important;position:relative}'
+    + '.mta-lp .mobile-bar.hidden{display:none!important}.mta-lp .form-message{margin-top:12px;font-weight:600}';
 
   // Page content: each section in its own block, links made relative to the site.
   const sections = [...root.querySelectorAll(':scope > main > *, :scope > .mobile-bar')];
@@ -213,7 +213,7 @@ async function build(slug) {
   const code = '(' + pageScript.toString() + ')(' + JSON.stringify({ services, crm: CRM }) + ');';
   const script = '<script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(code))) + '"))))()</script>';
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
-  const blocks = sections.map((s, i) => block((i === 0 ? '<style>' + imports + scoped + '</style>' + ld : '') + '<div class="mta-lp ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
+  const blocks = sections.map((s, i) => block((i === 0 ? '<style>' + imports + scoped + '</style>' + ld : '') + '<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
 }
 
