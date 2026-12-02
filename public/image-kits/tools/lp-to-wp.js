@@ -179,7 +179,9 @@ async function build(slug) {
   const cssHref = [...d.querySelectorAll('link[rel=stylesheet]')].map(l => l.getAttribute('href'));
   let css = '';
   for (const h of cssHref) css += await fetch(W + h).then(r => r.text());
-  const imports = (css.match(/@import url\([^)]+\);?/g) || []).join('');
+  // Font imports become <link> tags (WordPress would turn the & in an @import URL into &#038; inside <style>).
+  const fontUrls = [...css.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s]+)["']?\s*\)?[^;]*;/g)].map(m => m[1]);
+  const imports = fontUrls.map(u => '<link rel="stylesheet" href="' + u + '">').join('');
   const paths = new Set();
   const alts = {};
   root.querySelectorAll('img[src^="/assets/"]').forEach(i => { paths.add(i.getAttribute('src')); alts[i.getAttribute('src')] = i.alt; });
@@ -194,7 +196,7 @@ async function build(slug) {
   const mapUrl = s => s.replace(/\/assets\/[^)'"\s]+/g, p => map[p] || W + p).replace(/url\((["']?)\/_next\//g, 'url($1' + W + '/_next/');
 
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync(css.replace(/@import url\([^)]+\);?/g, ''));
+  sheet.replaceSync(css.replace(/@import[^;]*;/g, ''));
   const scoped = scopeRules(sheet.cssRules, pageClass, mapUrl)
     + '.mta-lp{margin-top:0!important;margin-bottom:0!important;position:relative}'
     + '.mta-lp .mobile-bar.hidden{display:none!important}.mta-lp .form-message{margin-top:12px;font-weight:600}';
@@ -203,7 +205,7 @@ async function build(slug) {
   const sections = [...root.querySelectorAll(':scope > main > *, :scope > .mobile-bar')];
   const fix = el => {
     el.querySelectorAll('img[src^="/assets/"]').forEach(i => { i.src = map[i.getAttribute('src')] || i.src; });
-    el.querySelectorAll('[style*="/assets/"]').forEach(e => e.setAttribute('style', mapUrl(e.getAttribute('style'))));
+    [el, ...el.querySelectorAll('[style]')].forEach(e => { const st = e.getAttribute('style'); if (st && st.includes('/assets/')) e.setAttribute('style', mapUrl(st)); });
     el.querySelectorAll('a[href^="https://themotortradeaccountants.co.uk/"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('https://themotortradeaccountants.co.uk', '')));
     return el.outerHTML;
   };
@@ -213,7 +215,7 @@ async function build(slug) {
   const code = '(' + pageScript.toString() + ')(' + JSON.stringify({ services, crm: CRM }) + ');';
   const script = '<script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(code))) + '"))))()</script>';
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
-  const blocks = sections.map((s, i) => block((i === 0 ? '<style>' + imports + scoped + '</style>' + ld : '') + '<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
+  const blocks = sections.map((s, i) => block((i === 0 ? imports + '<style>' + scoped + '</style>' + ld : '') + '<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
 }
 
