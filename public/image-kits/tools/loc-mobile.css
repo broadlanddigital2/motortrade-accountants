@@ -6,6 +6,8 @@
 .mta-location-hero>.wp-block-cover__inner-container>.wp-block-columns{padding-left:0!important;padding-right:0!important}
 .mta-location-hero .wp-block-group.has-global-padding:not(.has-background){padding-left:0!important;padding-right:0!important}
 body:has(.mta-location-hero){overflow-x:clip}
+/* Discovery call form card: same width as the landing page form card */
+.mta-location-hero .wp-block-column>.wp-block-group.has-background{margin-left:0!important;margin-right:0!important;padding-left:11px!important;padding-right:11px!important;max-width:none!important;width:auto!important;border-radius:12px!important}
 /* Swipe rows: local cards and service cards */
 .mta-swipe{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-22px!important;margin-right:-22px!important;padding:4px 22px 8px!important;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .mta-swipe::-webkit-scrollbar{display:none}
