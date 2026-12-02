@@ -1,0 +1,40 @@
+.mta-lead{--f:#153923;--g:#8DC63F;--line:#cfd8c9;--err:#B42318;font-family:inherit;color:#272525;margin-top:6px}
+.mta-lead *{box-sizing:border-box}
+.mta-lead .lf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mta-lead .lf-field{margin:0 0 16px}
+.mta-lead label.lf-l,.mta-lead legend.lf-l{display:block;font-size:14px;font-weight:700;color:var(--f);margin:0 0 6px;padding:0}
+.mta-lead .lf-req{color:var(--err);margin-left:2px}
+.mta-lead .lf-opt{font-weight:400;color:#6b746e;font-size:13px}
+.mta-lead input[type=text],.mta-lead input[type=tel],.mta-lead input[type=email],.mta-lead textarea{display:block;width:100%;height:50px;padding:12px 14px;font:16px/1.3 inherit;color:#272525;background:#F6F8F4;border:1.5px solid var(--line);border-radius:10px;outline:0;transition:border-color .15s,box-shadow .15s,background .15s;-webkit-appearance:none;appearance:none}
+.mta-lead textarea{height:auto;min-height:96px;resize:vertical}
+.mta-lead input:focus,.mta-lead textarea:focus{background:#fff;border-color:var(--f);box-shadow:0 0 0 3px rgba(141,198,63,.35)}
+.mta-lead fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.mta-lead .lf-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mta-lead .lf-chips.lf-3{grid-template-columns:1fr 1fr 1fr}
+.mta-lead .lf-chip{position:relative;display:block;margin:0}
+.mta-lead .lf-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.mta-lead .lf-chip span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.2;color:#33403A;background:#F6F8F4;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:all .15s}
+.mta-lead .lf-chip input:checked+span{background:var(--f);border-color:var(--f);color:#fff}
+.mta-lead .lf-chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(141,198,63,.5)}
+.mta-lead .lf-check{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:13px;line-height:1.45;color:#4a544e;margin:4px 0 18px;cursor:pointer}
+.mta-lead .lf-check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--f)}
+.mta-lead .lf-err{display:none;align-items:flex-start;gap:6px;margin:6px 0 0;font-size:13px;font-weight:600;line-height:1.35;color:var(--err)}
+.mta-lead .lf-err:before{content:"!";flex:0 0 16px;height:16px;border-radius:50%;background:var(--err);color:#fff;font:700 11px/16px sans-serif;text-align:center;margin-top:1px}
+.mta-lead .lf-bad .lf-err{display:flex}
+.mta-lead .lf-bad input,.mta-lead .lf-bad textarea,.mta-lead .lf-bad .lf-chip span{border-color:var(--err);background:#FEF3F2}
+.mta-lead .lf-summary{display:none;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#FEF3F2;border:1px solid #FDA29B;color:var(--err);font-size:14px;font-weight:600;line-height:1.4}
+.mta-lead .lf-summary.on{display:block}
+.mta-lead .lf-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 18px;border:0;border-radius:10px;background:var(--f);color:#fff;font:800 15px/1.2 inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .15s,transform .15s}
+.mta-lead .lf-btn:hover{background:#0f2a1a}
+.mta-lead .lf-btn:active{transform:scale(.99)}
+.mta-lead .lf-btn[disabled]{opacity:.75;cursor:progress}
+.mta-lead .lf-spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:lfspin .8s linear infinite}
+@keyframes lfspin{to{transform:rotate(360deg)}}
+.mta-lead .lf-note{font-size:12px;color:#6b746e;text-align:center;margin:10px 0 0}
+.mta-lead .lf-hp{position:absolute!important;left:-9999px!important;height:0;overflow:hidden}
+.mta-lead-done{text-align:center;padding:18px 4px 6px}
+.mta-lead-done .lf-tick{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--g,#8DC63F);display:flex;align-items:center;justify-content:center}
+.mta-lead-done .lf-tick:after{content:"";width:22px;height:12px;border-left:4px solid #153923;border-bottom:4px solid #153923;transform:rotate(-45deg) translate(2px,-2px)}
+.mta-lead-done h3{font-size:22px;margin:0 0 8px;color:#153923}
+.mta-lead-done p{font-size:15px;line-height:1.5;margin:0;color:#4a544e}
+@media(max-width:400px){.mta-lead .lf-chips.lf-3{grid-template-columns:1fr 1fr}}
