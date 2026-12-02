@@ -19,7 +19,7 @@ export function SectorCards() {
  return <><div className="sectors swipe" id="sectors">{sectorGroups.map(([im,alt,n,t,p,tags]) => <article className="sector photo-sector" key={t}><div className="sector-image"><img src={`/assets/${im}`} alt={alt} loading="lazy" width="1500" height="1000" /><span>{n}</span></div><div className="sector-content"><h3>{t}</h3><p>{p}</p><div className="sector-tags">{tags.map(x=><span key={x}>{x}</span>)}</div></div></article>)}</div><SwipeDots count={sectorGroups.length} label="Business type" /></>;
 }
 export function PainGroups() {
- return <div className="pain-groups" id="pain">{painGroups.map(([n,t,p,r]) => <article className="pain-group" key={n}><span className="pain-index">{n}</span><div><h3>{t}</h3><p>{p}</p><span className="pain-resolution">{r}</span></div></article>)}</div>;
+ return <><div className="pain-groups swipe" id="pain">{painGroups.map(([n,t,p,r]) => <article className="pain-group" key={n}><span className="pain-index">{n}</span><div><h3>{t}</h3><p>{p}</p><span className="pain-resolution">{r}</span></div></article>)}</div><SwipeDots count={painGroups.length} label="Point" /></>;
 }
 export function ServiceExplorer() {
  const [selected,setSelected] = useState(0);

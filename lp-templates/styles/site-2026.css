@@ -186,3 +186,15 @@ footer.mta-site-footer{background:#fff!important;color:var(--mta-char);padding:4
  .service-card li:before{content:'\2713';color:var(--mta-green-d);margin-right:8px}
  .steps.swipe article{padding:24px!important}
 }
+
+/* Mobile: the four pain points swipe, each the same height as the photo block above (400px) */
+@media(max-width:700px){
+ .pain-visual{height:400px!important;min-height:0!important}
+ .pain-groups.swipe{margin-top:18px!important}
+ .pain-groups.swipe>.pain-group{height:400px!important;display:flex!important;flex-direction:column!important;padding:28px 24px!important;margin:0!important;box-sizing:border-box}
+ .pain-groups.swipe .pain-index{height:auto!important;font-size:46px!important;line-height:1!important;font-weight:800;color:var(--mta-green-d);margin:0!important;padding:0!important;border:0!important}
+ .pain-groups.swipe .pain-group>div{margin-top:auto;display:flex;flex-direction:column}
+ .pain-groups.swipe h3{font-size:23px!important;line-height:1.25!important;margin:0 0 12px!important}
+ .pain-groups.swipe p{font-size:16px!important;line-height:1.5!important;margin:0 0 18px!important}
+ .pain-groups.swipe .pain-resolution{display:block;padding-top:14px;border-top:1px solid var(--mta-line);font-size:15px}
+}
