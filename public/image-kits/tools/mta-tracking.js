@@ -20,9 +20,9 @@
   }
   var once={};
   window.mtaTrack=function(name,params,onceKey){
+    if(!granted())return;
     if(onceKey){if(once[onceKey])return;once[onceKey]=1}
     var p={page_path:location.pathname};for(var k in params||{})if(params[k]!==undefined&&params[k]!=='')p[k]=params[k];
-    if(!granted())return;
     ensure();p.send_to=MID;g('event',name,p);
   };
 
