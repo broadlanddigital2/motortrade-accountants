@@ -63,9 +63,10 @@ function scopeCss(css, pageClass, mapUrl) {
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
   let out = '', i = 0;
   while (i < css.length) {
-    const open = css.indexOf('{', i), semi = css.indexOf(';', i);
+    const open = css.indexOf('{', i);
     if (open < 0) break;
-    if (/^\s*@(import|charset|namespace)/.test(css.slice(i)) && semi > -1 && semi < open) { i = semi + 1; continue; }
+    const at = css.slice(i).match(/^\s*@(import|charset|namespace)(?:[^;"'{]|"[^"]*"|'[^']*')*;/);
+    if (at) { i += at[0].length; continue; }
     const prelude = css.slice(i, open).trim(), close = closeOf(css, open), body = css.slice(open + 1, close);
     if (/^@(media|supports|container|layer)/.test(prelude)) { const inner = scopeCss(body, pageClass, mapUrl); if (inner) out += prelude + '{' + inner + '}'; }
     else if (prelude.startsWith('@')) out += prelude + '{' + mapUrl(body) + '}';
