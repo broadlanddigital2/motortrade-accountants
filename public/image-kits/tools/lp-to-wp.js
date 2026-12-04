@@ -277,7 +277,7 @@ async function run(slug, opts = {}) {
     const lpPage = (await api('pages?slug=' + slug + '&parent=' + pid + '&status=publish,private,draft&context=edit'))[0];
     if (!lpPage) throw new Error('landing page not found: ' + slug);
     pid = lpPage.id; slug = 'thank-you';
-    p.title = 'Thank you | ' + p.title; p.desc = '';
+    p.title = p.title.replace(' | ', ' – Thank you | '); p.desc = '';
   }
   const existing = (await api('pages?slug=' + slug + '&parent=' + pid + '&status=publish,private,draft,pending&context=edit'))[0];
   const body = {
