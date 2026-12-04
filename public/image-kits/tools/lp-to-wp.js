@@ -256,11 +256,9 @@ async function build(slug) {
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
   const blocks = sections.map((s, i) => block('<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
   blocks.unshift(block(imports + '<style>' + scoped + '</style>' + ld + (head ? '<div class="mta-lp alignfull lp-head ' + pageClass + '">' + fix(head) + '</div>' : '')));
-  // The new discovery call / margin check form (shared with the location pages) replaces the built-in main form.
-  const nc = { cache: 'no-store' };
-  const fcss = await fetch(W + '/image-kits/tools/loc-form.css', nc).then(r => r.text());
-  const fjs = await fetch(W + '/image-kits/tools/loc-form.js', nc).then(r => r.text());
-  blocks.push(block('<!-- mta-lp-form --><style id="mta-lp-form">' + fcss.replace(/\s*\n\s*/g, '') + '</style><script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(fjs))) + '"))))()</script><!-- /mta-lp-form -->'));
+  // The Jotform discovery call form replaces the built-in main form (the quick forms stay as they are).
+  const jot = await fetch(W + '/image-kits/tools/lp-jotform.js', { cache: 'no-store' }).then(r => r.text());
+  blocks.push(block('<!-- mta-lp-jotform --><style id="mta-lp-jotform">.mta-lp .mta-jot-card .mta-jotform-embed{margin:14px -10px 0;background:#fff;overflow:hidden}.mta-lp .mta-jot-card .mta-jot-note{font-size:13px;color:#56615C;text-align:center;margin:6px 0 0;line-height:1.3}</style><script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(jot))) + '"))))()</script><!-- /mta-lp-jotform -->'));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
 }
 
