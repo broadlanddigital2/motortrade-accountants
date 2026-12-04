@@ -9,6 +9,8 @@
   var f=document.createElement('iframe');f.id='JotFormIFrame-'+FORM;f.title='Request a discovery call';
   var src=new URL('https://form.jotform.com/'+FORM);
   new URLSearchParams(location.search).forEach(function(v,k){src.searchParams.set(k,v)});
+  // Jotform redirects to this page's own thank-you page: {returnUrl}thank-you/
+  src.searchParams.set('returnUrl',location.origin+location.pathname);
   f.src=src.toString();
   f.style.cssText='width:100%;min-height:650px;border:0;display:block;background:#fff';
   f.setAttribute('scrolling','no');f.setAttribute('allow','geolocation; microphone; camera; fullscreen; payment');

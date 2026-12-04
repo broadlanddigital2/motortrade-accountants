@@ -198,7 +198,7 @@ function pageScript(cfg) {
 }
 
 // ---- build one page ----
-async function build(slug) {
+async function build(slug, opts = {}) {
   const html = await fetch(W + '/lp/' + slug + '/').then(r => r.text());
   const d = new DOMParser().parseFromString(html, 'text/html');
   const root = d.querySelector('.location-page, .margin-page');
@@ -255,9 +255,10 @@ async function build(slug) {
   const script = '<script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(code))) + '"))))()</script>';
   const block = (h) => '<!-- wp:html -->\n' + h + '\n<!-- /wp:html -->';
   const blocks = sections.map((s, i) => block('<div class="mta-lp alignfull ' + pageClass + '">' + fix(s) + '</div>' + (i === sections.length - 1 ? script : '')));
-  blocks.unshift(block(imports + '<style>' + scoped + '</style>' + ld + (head ? '<div class="mta-lp alignfull lp-head ' + pageClass + '">' + fix(head) + '</div>' : '')));
+  blocks.unshift(block(imports + '<style>' + scoped + '</style>' + (opts.thanks ? '' : ld) + (head ? '<div class="mta-lp alignfull lp-head ' + pageClass + '">' + fix(head) + '</div>' : '')));
   // The Jotform discovery call form replaces the built-in main form (the quick forms stay as they are).
-  const jot = await fetch(W + '/image-kits/tools/lp-jotform.js', { cache: 'no-store' }).then(r => r.text());
+  const jot = await fetch(W + '/image-kits/tools/' + (opts.thanks ? 'mta-thanks.js' : 'lp-jotform.js'), { cache: 'no-store' }).then(r => r.text());
+  const thanksCss = opts.thanks ? await fetch(W + '/image-kits/tools/mta-thanks.css', { cache: 'no-store' }).then(r => r.text()) : '';
   blocks.push(block('<!-- mta-lp-jotform --><style id="mta-lp-jotform">@media(min-width:701px){.mta-lp .hero-grid,.mta-lp .margin-hero-grid{grid-template-columns:minmax(0,1fr) minmax(360px,min(646px,49%))!important;gap:4%!important}}.mta-lp .mta-jot-card{padding:22px 8px 16px!important}.mta-lp .mta-jot-card>p,.mta-lp .mta-jot-card>h2,.mta-lp .mta-jot-card>h3{padding-inline:14px}@media(min-width:1100px){.mta-lp .mta-jot-card>p,.mta-lp .mta-jot-card>h2,.mta-lp .mta-jot-card>h3{padding-inline:28px}}.mta-lp .mta-jot-card .mta-jotform-embed{margin:10px 0 0;background:#fff;overflow:hidden}.mta-lp .mta-jot-card .mta-jot-note{font-size:13px;color:#56615C;text-align:center;margin:3px 0 0;padding-inline:14px;line-height:1.3}</style><script>Function(decodeURIComponent(escape(atob("' + btoa(unescape(encodeURIComponent(jot))) + '"))))()</script><!-- /mta-lp-jotform -->'));
   return { title, desc, content: blocks.join('\n\n'), og: map[ogPath] ? (media[ogPath] || {}).id : 0, h1: root.querySelector('h1')?.textContent };
 }
@@ -268,9 +269,16 @@ async function parent() {
   return (await api('pages', { method: 'POST', body: JSON.stringify({ title: 'Landing pages', slug: 'lp', status: 'private', content: '' }) })).id;
 }
 
-async function run(slug) {
-  const pid = await parent();
-  const p = await build(slug);
+async function run(slug, opts = {}) {
+  let pid = await parent();
+  const p = await build(slug, opts);
+  if (opts.thanks) {
+    // Thank-you page: a child of the landing page, /lp/{slug}/thank-you/, never indexed.
+    const lpPage = (await api('pages?slug=' + slug + '&parent=' + pid + '&status=publish,private,draft&context=edit'))[0];
+    if (!lpPage) throw new Error('landing page not found: ' + slug);
+    pid = lpPage.id; slug = 'thank-you';
+    p.title = 'Thank you | ' + p.title; p.desc = '';
+  }
   const existing = (await api('pages?slug=' + slug + '&parent=' + pid + '&status=publish,private,draft,pending&context=edit'))[0];
   const body = {
     title: p.title.split(' | ')[0], slug, parent: pid, content: p.content, featured_media: p.og || 0,
