@@ -242,6 +242,7 @@ async function build(slug, opts = {}) {
   const sections = [...root.querySelectorAll(':scope > main > *, :scope > .mobile-bar')];
   const fix = el => {
     el.querySelectorAll('dialog').forEach(x => x.remove());
+    if (opts.thanks) el.querySelectorAll('script[type="application/ld+json"]').forEach(x => x.remove());
     el.querySelectorAll('img[src^="/assets/"]').forEach(i => { i.src = map[i.getAttribute('src')] || i.src; });
     [el, ...el.querySelectorAll('[style]')].forEach(e => { const st = e.getAttribute('style'); if (st && st.includes('/assets/')) e.setAttribute('style', mapUrl(st)); });
     el.querySelectorAll('a[href^="https://themotortradeaccountants.co.uk/"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('https://themotortradeaccountants.co.uk', '')));
